@@ -276,6 +276,31 @@ function Documentation() {
           </p>
           <p>Keep participation optional, and use breakout rooms for larger teams.</p>
         </section>
+        <section id="security-overview">
+          <h2>Light Cycle Battle security overview</h2>
+          <ul>
+            <li>
+              <strong>Zoom sign-in.</strong> When you authorize the game, Zoom shares your account ID,
+              name, and email so Nerd Metrics can identify your account and manage your access.
+            </li>
+            <li>
+              <strong>Connections and gameplay.</strong> The website and game are served over HTTPS.
+              Fly.io hosts the multiplayer game. People in your game room can see your display name and scores.
+            </li>
+            <li>
+              <strong>Privacy and app removal.</strong> You can remove the game from Zoom Marketplace.
+              To learn what data Nerd Metrics uses or how to request deletion, read the{' '}
+              <a href={import.meta.env.BASE_URL + lightCycleBattle.path.slice(1) + 'privacy/'}>
+                Light Cycle Battle privacy policy
+              </a>.
+            </li>
+          </ul>
+          <p>
+            To report a security issue, describe what happened and where you saw it. Leave out passwords,
+            authorization codes, and private meeting links. Email{' '}
+            <a href="mailto:trevor@nerdmetrics.tech">trevor@nerdmetrics.tech</a>.
+          </p>
+        </section>
       </article>
     </main>
   );

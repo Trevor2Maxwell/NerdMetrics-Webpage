@@ -108,7 +108,7 @@ a { color: inherit; text-decoration: none; }
 .game-icon { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 8px; background: var(--blue-soft); color: var(--blue-dark); }
 .game-icon svg { width: 20px; height: 20px; }
 .game-policy-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 18px; font-size: 14px; }
-.game-policy-links a, .game-back-link { color: var(--blue-dark); text-decoration: underline; text-underline-offset: 3px; }
+.game-policy-links a, .game-back-link, .doc-content a { color: var(--blue-dark); text-decoration: underline; text-underline-offset: 3px; }
 .game-title-link:hover { color: var(--blue-dark); }
 .game-back-link { display: inline-block; margin-bottom: 20px; font-size: 14px; }
 
