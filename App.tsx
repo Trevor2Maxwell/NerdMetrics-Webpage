@@ -287,12 +287,14 @@ function Documentation() {
             data, find its terms and privacy policy in the{' '}
             <Link href="/library">game library</Link>.
           </p>
-          <h3>Report a security issue</h3>
+          <h3>Contact Nerd Metrics</h3>
           <p>
-            Include the affected page or game, what happened, and when you noticed it.
-            Leave out passwords, sign-in codes, and payment details.
-            Email your report to{' '}
+            For questions, feedback, support, or security reports, email{' '}
             <a href="mailto:trevor@nerdmetrics.tech">trevor@nerdmetrics.tech</a>.
+          </p>
+          <p>
+            If you’re reporting a security issue, include the affected page or game, what happened,
+            and when you noticed it. Leave out passwords, sign-in codes, and payment details.
           </p>
         </section>
       </article>
