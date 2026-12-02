@@ -277,27 +277,21 @@ function Documentation() {
           <p>Keep participation optional, and use breakout rooms for larger teams.</p>
         </section>
         <section id="security-overview">
-          <h2>Light Cycle Battle security overview</h2>
-          <ul>
-            <li>
-              <strong>Zoom sign-in.</strong> When you authorize the game, Zoom shares your account ID,
-              name, and email so Nerd Metrics can identify your account and manage your access.
-            </li>
-            <li>
-              <strong>Connections and gameplay.</strong> The website and game are served over HTTPS.
-              Fly.io hosts the multiplayer game. People in your game room can see your display name and scores.
-            </li>
-            <li>
-              <strong>Privacy and app removal.</strong> You can remove the game from Zoom Marketplace.
-              To learn what data Nerd Metrics uses or how to request deletion, read the{' '}
-              <a href={import.meta.env.BASE_URL + lightCycleBattle.path.slice(1) + 'privacy/'}>
-                Light Cycle Battle privacy policy
-              </a>.
-            </li>
-          </ul>
+          <h2>Nerd Metrics security policy</h2>
           <p>
-            To report a security issue, describe what happened and where you saw it. Leave out passwords,
-            authorization codes, and private meeting links. Email{' '}
+            This policy covers the Nerd Metrics website and the games we publish. This website
+            uses HTTPS to encrypt the connection between your browser and the site.
+          </p>
+          <p>
+            For details on how a particular game handles personal information or how to manage your
+            data, find its terms and privacy policy in the{' '}
+            <Link href="/library">game library</Link>.
+          </p>
+          <h3>Report a security issue</h3>
+          <p>
+            Include the affected page or game, what happened, and when you noticed it.
+            Leave out passwords, sign-in codes, and payment details.
+            Email your report to{' '}
             <a href="mailto:trevor@nerdmetrics.tech">trevor@nerdmetrics.tech</a>.
           </p>
         </section>
