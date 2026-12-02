@@ -139,12 +139,21 @@ function Home() {
 type Game = {
   name: string;
   category: string;
-  duration: string;
-  group: string;
+  duration?: string;
+  group?: string;
   description: string;
+  path?: string;
+};
+
+const lightCycleBattle = {
+  name: 'Light Cycle Battle',
+  category: 'Arcade',
+  description: 'Race light cycles and outlast your opponents in a multiplayer arcade game for Zoom.',
+  path: '/games/light-cycle-battle/',
 };
 
 const games: Game[] = [
+  lightCycleBattle,
   {
     name: 'One Good Question',
     category: 'Conversation',
@@ -168,7 +177,7 @@ const games: Game[] = [
   },
 ];
 
-const categories = ['All games', 'Conversation', 'Creative', 'Teamwork'];
+const categories = ['All games', ...new Set(games.map((game) => game.category))];
 
 function Library() {
   const [filter, setFilter] = useState('All games');
@@ -180,8 +189,8 @@ function Library() {
     <main id="main-content" className="page-wrap">
       <p className="eyebrow">Game library</p>
       <h1 className="page-title">Find your next team game.</h1>
-      <p className="page-lede">Short, simple prompts for better team conversations.</p>
-      <p className="sample-note"><strong>Sample games:</strong> Starter examples, not a live catalog.</p>
+      <p className="page-lede">Explore Zoom games and sample activities for your team.</p>
+      <p className="sample-note">Conversation, creative, and teamwork cards are sample activities.</p>
 
       <div className="filter-row" role="group" aria-label="Filter games">
         {categories.map((category) => (
@@ -201,12 +210,43 @@ function Library() {
         {visibleGames.map((game) => (
           <article className="game-card" key={game.name}>
             <span className="game-tag">{game.category}</span>
-            <h2>{game.name}</h2>
+            <h2>
+              {game.path ? (
+                <Link className="game-title-link" href={game.path}>
+                  <span className="game-icon"><Gamepad2 aria-hidden="true" /></span>
+                  {game.name}
+                </Link>
+              ) : game.name}
+            </h2>
             <p>{game.description}</p>
-            <span className="game-meta">{game.duration} <span aria-hidden="true">·</span> {game.group}</span>
+            {game.duration && game.group && (
+              <span className="game-meta">{game.duration} <span aria-hidden="true">·</span> {game.group}</span>
+            )}
+            {game.path && <GamePolicyLinks path={game.path} />}
           </article>
         ))}
       </div>
+    </main>
+  );
+}
+
+function GamePolicyLinks({ path }: { path: string }) {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  return (
+    <nav className="game-policy-links" aria-label="Game policies">
+      <a href={`${base}${path}terms/`}>Terms of Service</a>
+      <a href={`${base}${path}privacy/`}>Privacy Policy</a>
+    </nav>
+  );
+}
+
+function LightCycleBattle() {
+  return (
+    <main id="main-content" className="page-wrap">
+      <Link href="/library" className="game-back-link">Back to the game library</Link>
+      <h1 className="page-title">{lightCycleBattle.name}</h1>
+      <p className="page-lede">{lightCycleBattle.description}</p>
+      <GamePolicyLinks path={lightCycleBattle.path} />
     </main>
   );
 }
@@ -314,6 +354,7 @@ function Router() {
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/library" component={Library} />
+          <Route path={lightCycleBattle.path} component={LightCycleBattle} />
           <Route path="/documentation" component={Documentation} />
           <Route path="/terms"><LegalPage type="terms" /></Route>
           <Route path="/privacy"><LegalPage type="privacy" /></Route>
