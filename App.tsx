@@ -91,18 +91,16 @@ function Toast({ message, onDismiss }: { message: string; onDismiss: () => void 
   );
 }
 
-function PromptPreview() {
+function FeaturedGame() {
   return (
-    <div className="prompt-preview" aria-label="Example team game prompt">
-      <div className="prompt-card">
-        <span className="prompt-label">A team prompt</span>
-        <p>What’s something you’ve learned from a teammate?</p>
-        <div className="prompt-people" aria-hidden="true">
-          <span>N</span><span>J</span><span>A</span>
-        </div>
-        <span className="prompt-caption">A small question. A better conversation.</span>
+    <section className="featured-game" aria-labelledby="featured-game-title">
+      <div className="featured-game-card">
+        <span className="featured-game-label">Featured game</span>
+        <h2 id="featured-game-title">{lightCycleBattle.name}</h2>
+        <p>Race light cycles and dodge trails with up to 12 players. Only the host needs to own the game.</p>
+        <Link href={lightCycleBattle.path} className="featured-game-link">See how to play</Link>
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -115,21 +113,22 @@ function Home() {
           <h1>Playing games with your work mates right from any meeting room has never been easier</h1>
           <p className="hero-slogan">Investing in relationships can pay huge returns.</p>
           <p className="hero-description">
-            Nerdmetric Games makes short, welcoming games for teams playing on Zoom.
+            Nerd Metrics builds multiplayer games for Zoom. Start a game in your meeting,
+            share a lobby link in chat, and play a round with your coworkers.
           </p>
           <Link href="/library" className="button-primary">
-            Browse the games <ArrowRight aria-hidden="true" />
+            Browse the game library <ArrowRight aria-hidden="true" />
           </Link>
         </div>
-        <PromptPreview />
+        <FeaturedGame />
       </section>
 
       <section className="why-section">
         <p className="eyebrow">Why play together?</p>
-        <h2>Better conversations build stronger teams.</h2>
+        <h2>Get to know the people you work with.</h2>
         <p>
-          A shared story or a small win helps coworkers listen, connect, and learn
-          something new about one another.
+          Play a round to welcome a new teammate, kick off a team call, or spend some time together
+          when your team works from different places.
         </p>
       </section>
     </main>
