@@ -100,17 +100,23 @@ a { color: inherit; text-decoration: none; }
 .filter-button:hover, .filter-button.selected { border-color: var(--blue); background: var(--blue); color: white; }
 .game-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .game-card { min-height: 205px; padding: 21px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.game-card--linked { position: relative; }
+.game-card--linked:hover { border-color: var(--blue); }
 .game-tag { color: var(--blue-dark); font-size: 12px; font-weight: 700; }
 .game-card h2 { margin: 22px 0 8px; font-size: 20px; letter-spacing: -.03em; }
 .game-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
 .game-meta { display: flex; gap: 8px; margin-top: 20px; color: var(--muted); font-size: 12px; }
 .game-title-link { display: inline-flex; align-items: center; gap: 10px; }
+.game-title-link::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: 12px; }
+.game-title-link:focus-visible::after { outline: 3px solid var(--blue); outline-offset: 3px; }
 .game-icon { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 8px; background: var(--blue-soft); color: var(--blue-dark); }
 .game-icon svg { width: 20px; height: 20px; }
 .game-policy-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 18px; font-size: 14px; }
+.game-card--linked .game-policy-links a { position: relative; z-index: 2; }
 .game-policy-links a, .game-back-link, .doc-content a { color: var(--blue-dark); text-decoration: underline; text-underline-offset: 3px; }
 .game-title-link:hover { color: var(--blue-dark); }
 .game-back-link { display: inline-block; margin-bottom: 20px; font-size: 14px; }
+.game-marketplace-link { margin-top: 18px; }
 
 .doc-content { max-width: 720px; margin-top: 38px; }
 .doc-content section { padding: 0 0 28px; margin: 0 0 28px; border-bottom: 1px solid var(--line); }
