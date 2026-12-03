@@ -76,15 +76,12 @@ a { color: inherit; text-decoration: none; }
 }
 .button-primary:hover { background: var(--blue-dark); transform: translateY(-1px); }
 .button-primary svg { width: 17px; height: 17px; }
-.prompt-preview { min-height: 330px; display: grid; place-items: center; border-radius: 20px; background: var(--blue-soft); padding: 38px; }
-.prompt-card { width: min(100%, 390px); padding: 27px; border-radius: 14px; background: var(--surface); box-shadow: 0 12px 36px #174b7a12; }
-.prompt-label { color: var(--blue-dark); font-size: 12px; font-weight: 700; }
-.prompt-card p { margin: 18px 0 24px; font-size: clamp(21px, 3vw, 29px); font-weight: 600; line-height: 1.3; letter-spacing: -.035em; }
-.prompt-people { display: flex; align-items: center; }
-.prompt-people span { width: 34px; height: 34px; display: grid; place-items: center; margin-right: -5px; border: 2px solid white; border-radius: 50%; background: var(--blue); color: white; font-size: 11px; font-weight: 700; }
-.prompt-people span:nth-child(2) { background: #6db5ff; }
-.prompt-people span:nth-child(3) { background: #8a9db8; }
-.prompt-caption { display: block; margin-top: 18px; color: var(--muted); font-size: 12px; }
+.featured-game { min-height: 330px; display: grid; place-items: center; border-radius: 20px; background: var(--blue-soft); padding: 38px; }
+.featured-game-card { width: min(100%, 390px); padding: 27px; border-radius: 14px; background: var(--surface); box-shadow: 0 12px 36px #174b7a12; }
+.featured-game-label { color: var(--blue-dark); font-size: 12px; font-weight: 700; }
+.featured-game-card h2 { margin: 12px 0 8px; font-size: clamp(24px, 3vw, 30px); line-height: 1.15; letter-spacing: -.035em; }
+.featured-game-card p { margin: 0 0 18px; color: var(--muted); font-size: 15px; line-height: 1.65; }
+.featured-game-link { color: var(--blue-dark); font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
 .why-section { width: min(100% - 48px, 1120px); margin: 0 auto 72px; padding: 40px 0; border-top: 1px solid var(--line); }
 .why-section h2 { max-width: 600px; margin: 0; font-size: clamp(28px, 4vw, 42px); line-height: 1.16; letter-spacing: -.04em; }
@@ -146,7 +143,7 @@ a { color: inherit; text-decoration: none; }
   .topbar, .hero, .why-section, .page-wrap, .site-footer { width: min(100% - 36px, 600px); }
   .topbar { min-height: 68px; }
   .hero { min-height: 0; grid-template-columns: 1fr; gap: 34px; padding: 56px 0 45px; }
-  .prompt-preview { min-height: 260px; padding: 24px; }
+  .featured-game { min-height: 260px; padding: 24px; }
   .why-section { margin-bottom: 50px; }
   .page-wrap { padding: 50px 0 65px; }
   .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
