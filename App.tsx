@@ -110,11 +110,11 @@ function Home() {
       <section className="hero">
         <div className="hero-copy-wrap">
           <p className="eyebrow">Team building, made easier</p>
-          <h1>Playing games with your work mates right from any meeting room has never been easier</h1>
-          <p className="hero-slogan">Investing in relationships can pay huge returns.</p>
+          <h1>Start a team game right from Zoom.</h1>
+          <p className="hero-slogan">Make memories with your work mates.</p>
           <p className="hero-description">
-            Nerd Metrics builds multiplayer games for Zoom. Start a game in your meeting,
-            share a lobby link in chat, and play a round with your coworkers.
+            Open a game from <strong>Apps</strong> in your Zoom meeting. With Light Cycle Battle,
+            share a lobby link in chat so guests can join in their browsers.
           </p>
           <Link href="/library" className="button-primary">
             Browse the game library <ArrowRight aria-hidden="true" />
@@ -125,7 +125,7 @@ function Home() {
 
       <section className="why-section">
         <p className="eyebrow">Why play together?</p>
-        <h2>Get to know the people you work with.</h2>
+        <h2>Investing in relationships can pay huge returns.</h2>
         <p>
           Play a round to welcome a new teammate, kick off a team call, or spend some time together
           when your team works from different places.
