@@ -151,6 +151,7 @@ const lightCycleBattle = {
   description: 'Race light cycles and outlast your opponents in a multiplayer arcade game for Zoom.',
   path: '/games/light-cycle-battle/',
 };
+const zoomMarketplaceUrl = 'https://marketplace.zoom.us/';
 
 const games: Game[] = [
   lightCycleBattle,
@@ -208,7 +209,7 @@ function Library() {
 
       <div className="game-grid" aria-live="polite">
         {visibleGames.map((game) => (
-          <article className="game-card" key={game.name}>
+          <article className={`game-card${game.path ? ' game-card--linked' : ''}`} key={game.name}>
             <span className="game-tag">{game.category}</span>
             <h2>
               {game.path ? (
@@ -249,6 +250,7 @@ function LightCycleBattle() {
       <Link href="/library" className="game-back-link">Back to the game library</Link>
       <h1 className="page-title">{lightCycleBattle.name}</h1>
       <p className="page-lede">{lightCycleBattle.description}</p>
+      <a className="button-primary game-marketplace-link" href={zoomMarketplaceUrl}>Browse Zoom App Marketplace</a>
 
       <section className="doc-content" id="support" aria-labelledby="lobby-help-title">
         <h2 id="lobby-help-title">Host and join a game</h2>
@@ -284,25 +286,23 @@ function Documentation() {
     <main id="main-content" className="page-wrap">
       <p className="eyebrow">Documentation</p>
       <h1 className="page-title">How to play.</h1>
-      <p className="page-lede">A few simple steps to make space for a better team conversation.</p>
-
       <article className="doc-content">
         <section>
+          <p className="platform-label">For the Zoom desktop app</p>
           <h2>Getting started</h2>
           <ol>
-            <li>Choose a game that fits your time and team.</li>
-            <li>Explain the prompt and let people know they can pass.</li>
-            <li>Join in yourself, then give the conversation room to grow.</li>
+            <li>Search for the game by name in the <a href={zoomMarketplaceUrl}>Zoom App Marketplace</a>.</li>
+            <li>Open the listing and follow the prompts to add the game to Zoom.</li>
+            <li>During your Zoom meeting, open <strong>Apps</strong>, go to <strong>My Apps</strong>, and select the game.</li>
           </ol>
         </section>
         <section>
-          <p className="platform-label">Currently supported: Zoom</p>
           <h2>Playing on Zoom</h2>
-          <p>
-            Host the game on a Zoom call. Read the prompt aloud or share it on
-            screen, then invite people to answer in the group conversation.
-          </p>
-          <p>Keep participation optional, and use breakout rooms for larger teams.</p>
+          <ol>
+            <li>Ask who wants to play.</li>
+            <li>Share the game's join link in the Zoom meeting chat so players can open it and join.</li>
+            <li>Start the game when everyone has joined.</li>
+          </ol>
         </section>
         <section id="security-overview">
           <h2>Nerd Metrics security policy</h2>
