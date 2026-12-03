@@ -241,11 +241,39 @@ function GamePolicyLinks({ path }: { path: string }) {
 }
 
 function LightCycleBattle() {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const lobbyScreenshot = `${base}${lightCycleBattle.path}lobby-link.png`;
+
   return (
     <main id="main-content" className="page-wrap">
       <Link href="/library" className="game-back-link">Back to the game library</Link>
       <h1 className="page-title">{lightCycleBattle.name}</h1>
       <p className="page-lede">{lightCycleBattle.description}</p>
+
+      <section className="doc-content" id="support" aria-labelledby="lobby-help-title">
+        <h2 id="lobby-help-title">Host and join a game</h2>
+        <p>
+          Up to <strong>12 players</strong> can play in one lobby, including the host.
+          Only the host needs to own the game. Everyone else joins for free.
+        </p>
+        <ol>
+          <li>In your Zoom meeting, open Light Cycle Battle from <strong>Apps</strong>, choose a player limit, and select <strong>Create Lobby</strong>.</li>
+          <li>Select <strong>Copy Lobby Link</strong> and paste the link into the Zoom meeting chat.</li>
+          <li>Guests open the link in their browser, enter a display name, and select <strong>Join Lobby</strong>.</li>
+          <li>When everyone has joined, the host selects <strong>Start Game</strong>.</li>
+        </ol>
+        <a href={lobbyScreenshot} aria-label="Open the full-size host lobby screenshot">
+          <img
+            className="lobby-screenshot"
+            src={lobbyScreenshot}
+            alt="Light Cycle Battle host lobby with the Copy Lobby Link button highlighted."
+            width={970}
+            height={676}
+            loading="lazy"
+          />
+        </a>
+      </section>
+
       <GamePolicyLinks path={lightCycleBattle.path} />
     </main>
   );

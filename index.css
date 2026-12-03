@@ -119,6 +119,7 @@ a { color: inherit; text-decoration: none; }
 .doc-content p, .doc-content li, .legal-content p { color: var(--muted); font-size: 14px; line-height: 1.75; }
 .doc-content ol { padding-left: 21px; }
 .doc-content li + li { margin-top: 5px; }
+.lobby-screenshot { display: block; width: 100%; height: auto; margin-top: 20px; border-radius: 12px; }
 .platform-label { display: inline-block; margin: 0 0 12px !important; padding: 6px 10px; border-radius: 6px; background: var(--blue-soft); color: var(--blue-dark) !important; font-size: 12px !important; font-weight: 600; }
 
 .legal-note { max-width: 680px; margin: 23px 0 30px; padding: 14px 16px; border-radius: 8px; background: var(--blue-soft); color: var(--ink); font-size: 13px; line-height: 1.65; }
