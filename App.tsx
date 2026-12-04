@@ -259,7 +259,7 @@ function LightCycleBattle() {
     <main id="main-content" className="page-wrap">
       <Link href="/library" className="game-back-link">Back to the game library</Link>
       <h1 className="page-title">{lightCycleBattle.name}</h1>
-      <p className="page-lede">Race light cycles and outlast your opponents in a multiplayer arcade game for Zoom.</p>
+      <p className="page-lede">{lightCycleBattle.description}</p>
       <a className="button-primary game-marketplace-link" href={zoomMarketplaceUrl}>Browse Zoom App Marketplace</a>
 
       <section className="doc-content" id="support" aria-labelledby="lobby-help-title">
