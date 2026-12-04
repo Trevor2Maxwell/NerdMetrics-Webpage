@@ -95,10 +95,22 @@ function FeaturedGame() {
   return (
     <section className="featured-game" aria-labelledby="featured-game-title">
       <div className="featured-game-card">
-        <span className="featured-game-label">Featured game</span>
-        <h2 id="featured-game-title">{lightCycleBattle.name}</h2>
-        <p>Race light cycles and dodge trails with up to 12 players. Only the host needs to own the game.</p>
-        <Link href={lightCycleBattle.path} className="featured-game-link">See how to play</Link>
+        <img
+          className="featured-game-cover"
+          src="/games/light-cycle-battle/zoom-cover.png"
+          alt="Light cycles leaving colorful trails across a dark grid"
+          width={1824}
+          height={176}
+        />
+        <div className="featured-game-copy">
+          <span className="featured-game-label">Featured game</span>
+          <h2 id="featured-game-title">{lightCycleBattle.name}</h2>
+          <p>
+            Race light cycles and dodge trails with up to 12 players. Activate speed boosts or throw
+            your disc to outplay your opponents.
+          </p>
+          <Link href={lightCycleBattle.path} className="featured-game-link">See how to play</Link>
+        </div>
       </div>
     </section>
   );
@@ -113,8 +125,9 @@ function Home() {
           <h1>Start a team game right from Zoom.</h1>
           <p className="hero-slogan">Make memories with your work mates.</p>
           <p className="hero-description">
-            Open a game from <strong>Apps</strong> in your Zoom meeting. With Light Cycle Battle,
-            share a lobby link in chat so guests can join in their browsers.
+            Open a game like Light Cycle Battle from <strong>Apps</strong> in your Zoom meeting.
+            Share the lobby link in chat and everyone can join. We design all our games so the host
+            owns the game and can invite whoever they want to play.
           </p>
           <Link href="/library" className="button-primary">
             Browse the game library <ArrowRight aria-hidden="true" />
@@ -127,8 +140,8 @@ function Home() {
         <p className="eyebrow">Why play together?</p>
         <h2>Investing in relationships can pay huge returns.</h2>
         <p>
-          Play a round to welcome a new teammate, kick off a team call, or spend some time together
-          when your team works from different places.
+          Play a round to welcome a new teammate, kick off a team call, or have a consistent way to
+          connect when your team all works remotely.
         </p>
       </section>
     </main>
@@ -142,6 +155,7 @@ type Game = {
   group?: string;
   description: string;
   path?: string;
+  icon?: string;
 };
 
 const lightCycleBattle = {
@@ -149,6 +163,7 @@ const lightCycleBattle = {
   category: 'Arcade',
   description: 'Race light cycles and outlast your opponents in a multiplayer arcade game for Zoom.',
   path: '/games/light-cycle-battle/',
+  icon: '/games/light-cycle-battle/icon.png',
 };
 const zoomMarketplaceUrl = 'https://marketplace.zoom.us/';
 
@@ -189,8 +204,7 @@ function Library() {
     <main id="main-content" className="page-wrap">
       <p className="eyebrow">Game library</p>
       <h1 className="page-title">Find your next team game.</h1>
-      <p className="page-lede">Explore Zoom games and sample activities for your team.</p>
-      <p className="sample-note">Conversation, creative, and teamwork cards are sample activities.</p>
+      <p className="page-lede">Explore our expanding library of games available on the Zoom Marketplace.</p>
 
       <div className="filter-row" role="group" aria-label="Filter games">
         {categories.map((category) => (
@@ -213,7 +227,7 @@ function Library() {
             <h2>
               {game.path ? (
                 <Link className="game-title-link" href={game.path}>
-                  <span className="game-icon"><Gamepad2 aria-hidden="true" /></span>
+                  {game.icon && <img className="game-icon" src={game.icon} alt="" width={36} height={36} />}
                   {game.name}
                 </Link>
               ) : game.name}
