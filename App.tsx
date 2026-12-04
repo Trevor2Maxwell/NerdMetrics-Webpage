@@ -105,10 +105,7 @@ function FeaturedGame() {
         <div className="featured-game-copy">
           <span className="featured-game-label">Featured game</span>
           <h2 id="featured-game-title">{lightCycleBattle.name}</h2>
-          <p>
-            Race light cycles and dodge trails with up to 12 players. Activate speed boosts or throw
-            your disc to outplay your opponents.
-          </p>
+          <p>{lightCycleBattle.description}</p>
           <Link href={lightCycleBattle.path} className="featured-game-link">See how to play</Link>
         </div>
       </div>
@@ -151,17 +148,16 @@ function Home() {
 type Game = {
   name: string;
   category: string;
-  duration?: string;
-  group?: string;
   description: string;
   path?: string;
   icon?: string;
+  workInProgress?: boolean;
 };
 
 const lightCycleBattle = {
   name: 'Light Cycle Battle',
   category: 'Arcade',
-  description: 'Race light cycles and outlast your opponents in a multiplayer arcade game for Zoom.',
+  description: 'Race light cycles and dodge trails with up to 12 players. Activate speed boosts or throw your disc to outplay your opponents.',
   path: '/games/light-cycle-battle/',
   icon: '/games/light-cycle-battle/icon.png',
 };
@@ -170,25 +166,28 @@ const zoomMarketplaceUrl = 'https://marketplace.zoom.us/';
 const games: Game[] = [
   lightCycleBattle,
   {
-    name: 'One Good Question',
+    name: 'Mystery Character',
     category: 'Conversation',
-    duration: '5 min',
-    group: '2–12 people',
-    description: 'Answer a simple prompt and learn something new about each other.',
+    description: 'Ask yes-or-no questions to identify the mystery character in a Zoom meeting with up to 8 players.',
+    workInProgress: true,
   },
   {
-    name: 'Sketch Relay',
+    name: 'Drawing Telephone',
     category: 'Creative',
-    duration: '12 min',
-    group: '3–8 people',
-    description: 'Build on quick doodles and see where the team takes an idea.',
+    description: 'Take turns drawing prompts and guessing what others drew. See how the original idea changes as it passes around the group.',
+    workInProgress: true,
   },
   {
-    name: 'Common Ground',
+    name: 'Survey Showdown',
     category: 'Teamwork',
-    duration: '7 min',
-    group: '4–12 people',
-    description: 'Find the unexpected things your group has in common.',
+    description: 'Compete in teams to guess the most popular answers to survey questions.',
+    workInProgress: true,
+  },
+  {
+    name: 'Murder Mystery',
+    category: 'Teamwork',
+    description: 'Compare clues, question suspects, and work together to solve the case.',
+    workInProgress: true,
   },
 ];
 
@@ -233,9 +232,7 @@ function Library() {
               ) : game.name}
             </h2>
             <p>{game.description}</p>
-            {game.duration && game.group && (
-              <span className="game-meta">{game.duration} <span aria-hidden="true">·</span> {game.group}</span>
-            )}
+            {game.workInProgress && <span className="game-status">Work in progress</span>}
             {game.path && <GamePolicyLinks path={game.path} />}
           </article>
         ))}
@@ -262,7 +259,7 @@ function LightCycleBattle() {
     <main id="main-content" className="page-wrap">
       <Link href="/library" className="game-back-link">Back to the game library</Link>
       <h1 className="page-title">{lightCycleBattle.name}</h1>
-      <p className="page-lede">{lightCycleBattle.description}</p>
+      <p className="page-lede">Race light cycles and outlast your opponents in a multiplayer arcade game for Zoom.</p>
       <a className="button-primary game-marketplace-link" href={zoomMarketplaceUrl}>Browse Zoom App Marketplace</a>
 
       <section className="doc-content" id="support" aria-labelledby="lobby-help-title">
