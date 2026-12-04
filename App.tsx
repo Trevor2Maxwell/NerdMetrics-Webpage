@@ -113,8 +113,9 @@ function Home() {
           <h1>Start a team game right from Zoom.</h1>
           <p className="hero-slogan">Make memories with your work mates.</p>
           <p className="hero-description">
-            Open a game from <strong>Apps</strong> in your Zoom meeting. With Light Cycle Battle,
-            share a lobby link in chat so guests can join in their browsers.
+            Open a game like Light Cycle Battle from <strong>Apps</strong> in your Zoom meeting.
+            Share the lobby link in chat and everyone can join. We design all our games so the host
+            owns the game and can invite whoever they want to play.
           </p>
           <Link href="/library" className="button-primary">
             Browse the game library <ArrowRight aria-hidden="true" />
@@ -127,8 +128,8 @@ function Home() {
         <p className="eyebrow">Why play together?</p>
         <h2>Investing in relationships can pay huge returns.</h2>
         <p>
-          Play a round to welcome a new teammate, kick off a team call, or spend some time together
-          when your team works from different places.
+          Play a round to welcome a new teammate, kick off a team call, or have a consistent way to
+          connect when your team all works remotely.
         </p>
       </section>
     </main>
