@@ -155,6 +155,7 @@ type Game = {
   group?: string;
   description: string;
   path?: string;
+  icon?: string;
 };
 
 const lightCycleBattle = {
@@ -162,6 +163,7 @@ const lightCycleBattle = {
   category: 'Arcade',
   description: 'Race light cycles and outlast your opponents in a multiplayer arcade game for Zoom.',
   path: '/games/light-cycle-battle/',
+  icon: '/games/light-cycle-battle/icon.png',
 };
 const zoomMarketplaceUrl = 'https://marketplace.zoom.us/';
 
@@ -225,7 +227,7 @@ function Library() {
             <h2>
               {game.path ? (
                 <Link className="game-title-link" href={game.path}>
-                  <span className="game-icon"><Gamepad2 aria-hidden="true" /></span>
+                  {game.icon && <img className="game-icon" src={game.icon} alt="" width={36} height={36} />}
                   {game.name}
                 </Link>
               ) : game.name}
