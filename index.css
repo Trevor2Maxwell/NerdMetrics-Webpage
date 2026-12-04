@@ -102,7 +102,7 @@ a { color: inherit; text-decoration: none; }
 .game-tag { color: var(--blue-dark); font-size: 12px; font-weight: 700; }
 .game-card h2 { margin: 22px 0 8px; font-size: 20px; letter-spacing: -.03em; }
 .game-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
-.game-meta { display: flex; gap: 8px; margin-top: 20px; color: var(--muted); font-size: 12px; }
+.game-status { display: inline-block; margin-top: 16px; padding: 4px 8px; border-radius: 5px; background: var(--blue-soft); color: var(--ink); font-size: 12px; font-weight: 600; }
 .game-title-link { display: inline-flex; align-items: center; gap: 10px; }
 .game-title-link::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: 12px; }
 .game-title-link:focus-visible::after { outline: 3px solid var(--blue); outline-offset: 3px; }
