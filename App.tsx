@@ -253,7 +253,7 @@ function GamePolicyLinks({ path }: { path: string }) {
 
 function LightCycleBattle() {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-  const lobbyScreenshot = `${base}${lightCycleBattle.path}lobby-link.png`;
+  const lobbyScreenshot = `${base}${lightCycleBattle.path}create-lobby.png`;
 
   return (
     <main id="main-content" className="page-wrap">
@@ -274,13 +274,13 @@ function LightCycleBattle() {
           <li>Guests open the link in their browser, enter a display name, and select <strong>Join Lobby</strong>.</li>
           <li>When everyone has joined, the host selects <strong>Start Game</strong>.</li>
         </ol>
-        <a href={lobbyScreenshot} aria-label="Open the full-size host lobby screenshot">
+        <a href={lobbyScreenshot} aria-label="Open the full-size Create Lobby screenshot">
           <img
             className="lobby-screenshot"
             src={lobbyScreenshot}
-            alt="Light Cycle Battle host lobby with the Copy Lobby Link button highlighted."
-            width={970}
-            height={676}
+            alt="Light Cycle Battle setup screen with controls for player name, player limit, game mode, and time limit above the Create Lobby button."
+            width={700}
+            height={593}
             loading="lazy"
           />
         </a>
