@@ -1,0 +1,21 @@
+.guide { max-width: 720px; }
+.guide .page-title { text-wrap: balance; }
+.guide .doc-content { margin-top: 24px; }
+.guide .doc-content > p { margin-bottom: 28px; }
+.guide .doc-content p, .guide .doc-content li { font-size: 16px; }
+
+.guide table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.guide th, .guide td {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.guide th { background: var(--blue-soft); }
+.guide td:first-child { white-space: nowrap; }
