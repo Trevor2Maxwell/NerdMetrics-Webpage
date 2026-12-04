@@ -2,22 +2,6 @@ import { useState, type ReactNode } from 'react';
 import { Link, Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
 import { ArrowRight, Gamepad2, Menu, X } from 'lucide-react';
 
-type Notice = { id: number; message: string };
-let noticeTimer: ReturnType<typeof setTimeout> | undefined;
-
-function useNotice() {
-  const [notice, setNotice] = useState<Notice | null>(null);
-  const showNotice = (message: string) => {
-    if (noticeTimer) clearTimeout(noticeTimer);
-    const id = Date.now();
-    setNotice({ id, message });
-    noticeTimer = setTimeout(() => {
-      setNotice((current) => current?.id === id ? null : current);
-    }, 4000);
-  };
-  return { notice, showNotice, dismiss: () => setNotice(null) };
-}
-
 function Brand() {
   return (
     <Link href="/" className="brand" aria-label="Nerdmetric Games home">
@@ -64,30 +48,12 @@ function Header({ path }: { path: string }) {
   );
 }
 
-function Footer({ showNotice }: { showNotice: (message: string) => void }) {
+function Footer() {
   return (
     <footer className="site-footer">
       <span>© {new Date().getFullYear()} Nerdmetric Games</span>
-      <nav className="footer-links" aria-label="Footer">
-        <button
-          type="button"
-          onClick={() => showNotice('The marketplace is coming soon.')}
-        >
-          Marketplace soon
-        </button>
-        <Link href="/terms">Terms</Link>
-        <Link href="/privacy">Privacy</Link>
-      </nav>
+      <a href={`${import.meta.env.BASE_URL}guides/zoom-team-building-games/`}>Team-building guide</a>
     </footer>
-  );
-}
-
-function Toast({ message, onDismiss }: { message: string; onDismiss: () => void }) {
-  return (
-    <div className="toast-message" role="status" aria-live="polite">
-      <span>{message}</span>
-      <button type="button" onClick={onDismiss} aria-label="Dismiss message"><X size={16} /></button>
-    </div>
   );
 }
 
@@ -385,43 +351,31 @@ function NotFound() {
   );
 }
 
-function Shell({
-  children,
-  path,
-  showNotice,
-}: {
-  children: ReactNode;
-  path: string;
-  showNotice: (message: string) => void;
-}) {
+function Shell({ children, path }: { children: ReactNode; path: string }) {
   return (
     <div className="site-shell">
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Header path={path} />
       {children}
-      <Footer showNotice={showNotice} />
+      <Footer />
     </div>
   );
 }
 
 function Router() {
   const [path] = useLocation();
-  const { notice, showNotice, dismiss } = useNotice();
   return (
-    <>
-      <Shell path={path} showNotice={showNotice}>
-        <Switch>
-          <Route path="/" component={Home} />
-          <Route path="/library" component={Library} />
-          <Route path={lightCycleBattle.path} component={LightCycleBattle} />
-          <Route path="/documentation" component={Documentation} />
-          <Route path="/terms"><LegalPage type="terms" /></Route>
-          <Route path="/privacy"><LegalPage type="privacy" /></Route>
-          <Route component={NotFound} />
-        </Switch>
-      </Shell>
-      {notice && <Toast message={notice.message} onDismiss={dismiss} />}
-    </>
+    <Shell path={path}>
+      <Switch>
+        <Route path="/" component={Home} />
+        <Route path="/library" component={Library} />
+        <Route path={lightCycleBattle.path} component={LightCycleBattle} />
+        <Route path="/documentation" component={Documentation} />
+        <Route path="/terms"><LegalPage type="terms" /></Route>
+        <Route path="/privacy"><LegalPage type="privacy" /></Route>
+        <Route component={NotFound} />
+      </Switch>
+    </Shell>
   );
 }
 
