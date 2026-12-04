@@ -95,10 +95,22 @@ function FeaturedGame() {
   return (
     <section className="featured-game" aria-labelledby="featured-game-title">
       <div className="featured-game-card">
-        <span className="featured-game-label">Featured game</span>
-        <h2 id="featured-game-title">{lightCycleBattle.name}</h2>
-        <p>Race light cycles and dodge trails with up to 12 players. Only the host needs to own the game.</p>
-        <Link href={lightCycleBattle.path} className="featured-game-link">See how to play</Link>
+        <img
+          className="featured-game-cover"
+          src="/games/light-cycle-battle/zoom-cover.png"
+          alt="Light cycles leaving colorful trails across a dark grid"
+          width={1824}
+          height={176}
+        />
+        <div className="featured-game-copy">
+          <span className="featured-game-label">Featured game</span>
+          <h2 id="featured-game-title">{lightCycleBattle.name}</h2>
+          <p>
+            Race light cycles and dodge trails with up to 12 players. Activate speed boosts or throw
+            your disc to outplay your opponents.
+          </p>
+          <Link href={lightCycleBattle.path} className="featured-game-link">See how to play</Link>
+        </div>
       </div>
     </section>
   );
@@ -190,8 +202,7 @@ function Library() {
     <main id="main-content" className="page-wrap">
       <p className="eyebrow">Game library</p>
       <h1 className="page-title">Find your next team game.</h1>
-      <p className="page-lede">Explore Zoom games and sample activities for your team.</p>
-      <p className="sample-note">Conversation, creative, and teamwork cards are sample activities.</p>
+      <p className="page-lede">Explore our expanding library of games available on the Zoom Marketplace.</p>
 
       <div className="filter-row" role="group" aria-label="Filter games">
         {categories.map((category) => (
