@@ -226,7 +226,7 @@ function LightCycleBattle() {
       <Link href="/library" className="game-back-link">Back to the game library</Link>
       <h1 className="page-title">{lightCycleBattle.name}</h1>
       <p className="page-lede">{lightCycleBattle.description}</p>
-      <a className="button-primary game-marketplace-link" href={zoomMarketplaceUrl}>Browse Zoom App Marketplace</a>
+      <a className="button-primary game-preview-link" href="https://light-cycle-battle.nerdmetrics.tech/">SEE PREVIEW</a>
 
       <section className="doc-content" id="support" aria-labelledby="lobby-help-title">
         <h2 id="lobby-help-title">Host and join a game</h2>
