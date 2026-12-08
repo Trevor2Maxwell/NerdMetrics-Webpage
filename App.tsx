@@ -118,16 +118,21 @@ function Home() {
 function About() {
   return (
     <main id="main-content" className="page-wrap about-page">
+      <h1 className="page-title about-title">About {brandName}</h1>
+      <p className="about-tagline">We promise numbers in the name and deliver laughter in the games.</p>
       <div className="about-copy">
-        <h1 className="page-title">About {brandName}</h1>
         <p className="page-lede">
-          I’m Trevor, a data analyst and the person behind these games.
-          Nerd Metrics started as the name for my consulting work.
-          When I began making games for Zoom, I already had the domain,
-          so I added “Games” and called it a naming strategy.
+          Nerd Metrics Games started with a remote team trying to plan a game night over Zoom.
+          Finding something everyone could play was harder than expected. Most of the options were
+          trivia, and the rest were scattered across different sites and tools. That sparked a
+          simple idea. What if there were more games you could open right inside the meeting?
         </p>
-        <p className="about-aside">
-          Besides, a scoreboard is just a dashboard people actually ask to see.
+        <p className="page-lede">
+          That’s what we’re building today. Nerd Metrics Games is a growing library of games that
+          make it easier to get your team together and play. The host launches a game from the{' '}
+          <strong>Apps</strong> menu in a Zoom meeting and drops the lobby link in chat so everyone
+          else can join from their browser. The hardest part should be getting everyone to agree
+          that it’s the last round.
         </p>
         <Link href="/library" className="button-primary">
           Browse the game library <ArrowRight aria-hidden="true" />
