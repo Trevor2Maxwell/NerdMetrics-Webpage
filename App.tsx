@@ -1,12 +1,15 @@
 import { useState, type ReactNode } from 'react';
 import { Link, Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
-import { ArrowRight, Gamepad2, Menu, X } from 'lucide-react';
+import { ArrowRight, Menu, X } from 'lucide-react';
+
+const brandName = 'Nerd Metrics Games';
+const brandLogo = `${import.meta.env.BASE_URL}nerd-metrics-games-logo.png`;
 
 function Brand() {
   return (
-    <Link href="/" className="brand" aria-label="Nerdmetric Games home">
-      <span className="brand-mark"><Gamepad2 aria-hidden="true" /></span>
-      <span>Nerdmetric Games</span>
+    <Link href="/" className="brand" aria-label={`${brandName} home`}>
+      <img className="brand-mark" src={brandLogo} alt="" width={40} height={40} />
+      <span>{brandName}</span>
     </Link>
   );
 }
@@ -17,6 +20,7 @@ function Header({ path }: { path: string }) {
     { href: '/', label: 'Home' },
     { href: '/library', label: 'Library' },
     { href: '/documentation', label: 'Documentation' },
+    { href: '/about', label: 'About' },
   ];
 
   return (
@@ -51,7 +55,7 @@ function Header({ path }: { path: string }) {
 function Footer() {
   return (
     <footer className="site-footer">
-      <span>© {new Date().getFullYear()} Nerdmetric Games</span>
+      <span>© {new Date().getFullYear()} {brandName}</span>
       <a href={`${import.meta.env.BASE_URL}guides/zoom-team-building-games/`}>Team-building guide</a>
     </footer>
   );
@@ -107,6 +111,35 @@ function Home() {
           connect when your team all works remotely.
         </p>
       </section>
+    </main>
+  );
+}
+
+function About() {
+  return (
+    <main id="main-content" className="page-wrap about-page">
+      <div className="about-copy">
+        <h1 className="page-title">About {brandName}</h1>
+        <p className="page-lede">
+          I’m Trevor, a data analyst and the person behind these games.
+          Nerd Metrics started as the name for my consulting work.
+          When I began making games for Zoom, I already had the domain,
+          so I added “Games” and called it a naming strategy.
+        </p>
+        <p className="about-aside">
+          Besides, a scoreboard is just a dashboard people actually ask to see.
+        </p>
+        <Link href="/library" className="button-primary">
+          Browse the game library <ArrowRight aria-hidden="true" />
+        </Link>
+      </div>
+      <img
+        className="about-logo"
+        src={brandLogo}
+        alt="Blue bar chart and teal arcade joystick"
+        width={256}
+        height={256}
+      />
     </main>
   );
 }
@@ -371,6 +404,7 @@ function Router() {
         <Route path="/library" component={Library} />
         <Route path={lightCycleBattle.path} component={LightCycleBattle} />
         <Route path="/documentation" component={Documentation} />
+        <Route path="/about" component={About} />
         <Route path="/terms"><LegalPage type="terms" /></Route>
         <Route path="/privacy"><LegalPage type="privacy" /></Route>
         <Route component={NotFound} />
