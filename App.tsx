@@ -24,30 +24,32 @@ function Header({ path }: { path: string }) {
   ];
 
   return (
-    <header className="topbar">
-      <Brand />
-      <button
-        className="mobile-menu"
-        type="button"
-        aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
-        aria-expanded={menuOpen}
-        onClick={() => setMenuOpen((open) => !open)}
-      >
-        {menuOpen ? <X /> : <Menu />}
-      </button>
-      <nav className={`nav-links ${menuOpen ? 'menu-open' : ''}`} aria-label="Main navigation">
-        {links.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className={`nav-link ${path === item.href ? 'active' : ''}`}
-            aria-current={path === item.href ? 'page' : undefined}
-            onClick={() => setMenuOpen(false)}
-          >
-            {item.label}
-          </Link>
-        ))}
-      </nav>
+    <header className="site-header">
+      <div className="topbar">
+        <Brand />
+        <button
+          className="mobile-menu"
+          type="button"
+          aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <X /> : <Menu />}
+        </button>
+        <nav className={`nav-links ${menuOpen ? 'menu-open' : ''}`} aria-label="Main navigation">
+          {links.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`nav-link ${path === item.href ? 'active' : ''}`}
+              aria-current={path === item.href ? 'page' : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+      </div>
     </header>
   );
 }
@@ -67,10 +69,11 @@ function FeaturedGame() {
       <div className="featured-game-card">
         <img
           className="featured-game-cover"
-          src="/games/light-cycle-battle/zoom-cover.png"
+          src={`${import.meta.env.BASE_URL}games/light-cycle-battle/zoom-cover.png`}
           alt="Light cycles leaving colorful trails across a dark grid"
           width={1824}
           height={176}
+          loading="lazy"
         />
         <div className="featured-game-copy">
           <span className="featured-game-label">Featured game</span>
@@ -83,33 +86,86 @@ function FeaturedGame() {
   );
 }
 
+function QuickStart() {
+  return (
+    <section className="meeple-explainer" aria-labelledby="meeple-explainer-title">
+      <div>
+        <h2 id="meeple-explainer-title">From meeting to game night</h2>
+        <ol className="meeple-steps" role="list">
+          <li><strong>Open a game</strong><span>Launch it from Apps in your Zoom meeting.</span></li>
+          <li><strong>Share the link</strong><span>Drop the lobby link in the meeting chat.</span></li>
+          <li><strong>Play together</strong><span>Everyone else joins from their browser.</span></li>
+        </ol>
+      </div>
+      <div className="meeple-illustration">
+        <img
+          src={`${import.meta.env.BASE_URL}nerd-metrics-meeple-computer.png`}
+          alt="A teal meeple at a vintage computer"
+          width={640}
+          height={480}
+          decoding="async"
+        />
+      </div>
+    </section>
+  );
+}
+
+function CouchCoop() {
+  return (
+    <section className="couch-section" aria-labelledby="couch-title">
+      <div className="couch-explainer">
+        <h2 id="couch-title">Couch Co-op feel for teams that are not close by.</h2>
+        <figure>
+          <img
+            src={`${import.meta.env.BASE_URL}nerd-metrics-couch-coop.png`}
+            alt="Three meeples share a couch on the left and join separate video-call tiles on the right"
+            width={1440}
+            height={328}
+            loading="lazy"
+          />
+          <figcaption className="couch-caption">
+            <span>Bring that split-screen gaming energy</span>
+            <ArrowRight className="couch-caption-arrow" aria-hidden="true" />
+            <span>to your virtual team meetings.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  );
+}
+
 function Home() {
   return (
     <main id="main-content">
       <section className="hero">
+        <p className="eyebrow">Team building, made easier</p>
+        <h1>Start a team game right from Zoom.</h1>
+        <QuickStart />
         <div className="hero-copy-wrap">
-          <p className="eyebrow">Team building, made easier</p>
-          <h1>Start a team game right from Zoom.</h1>
-          <p className="hero-slogan">Make memories with your work mates.</p>
+          <h2 className="hero-slogan">Make memories with your work mates.</h2>
           <p className="hero-description">
-            Open a game like Light Cycle Battle from <strong>Apps</strong> in your Zoom meeting.
-            Share the lobby link in chat and everyone can join. We design all our games so the host
-            owns the game and can invite whoever they want to play.
+            The host owns the game and can invite whoever they want to play.
           </p>
           <Link href="/library" className="button-primary">
             Browse the game library <ArrowRight aria-hidden="true" />
           </Link>
         </div>
-        <FeaturedGame />
       </section>
 
-      <section className="why-section">
-        <p className="eyebrow">Why play together?</p>
-        <h2>Investing in relationships can pay huge returns.</h2>
-        <p>
-          Play a round to welcome a new teammate, kick off a team call, or have a consistent way to
-          connect when your team all works remotely.
-        </p>
+      <CouchCoop />
+
+      <section className="investment-band" aria-labelledby="investment-title">
+        <div className="investment-layout">
+          <div className="investment-copy">
+            <p className="eyebrow">Why play together?</p>
+            <h2 id="investment-title">Investing in relationships can pay huge returns.</h2>
+            <p>
+              Play a round to welcome a new teammate, kick off a team call, or have a consistent way
+              to connect when your team all works remotely.
+            </p>
+          </div>
+          <FeaturedGame />
+        </div>
       </section>
     </main>
   );
