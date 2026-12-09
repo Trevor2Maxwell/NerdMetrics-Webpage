@@ -408,11 +408,11 @@ function LightCycleBattleGuide() {
         <section id="install" aria-labelledby="install-title">
           <h2 id="install-title">1. Install and authorize</h2>
           <p>
-             Your organization may require
+             Your organization may require admin approval.
           </p>
           <p>
             We built Light Cycle Battle to make team bonding easy, fun, and accessible.
-            {' '}<strong>Only the host makes a one-time purchase. Invited players join for free.</strong>
+            {' '}<strong>Only the host makes a one-time purchase for lifetime access. Invited players join for free.</strong>
             {' '}Our goal is to keep hosting below the cost of going out for breakfast.
           </p>
           <p className="doc-note marketplace-notice">
