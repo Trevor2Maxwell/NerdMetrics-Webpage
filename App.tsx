@@ -395,7 +395,7 @@ function LightCycleBattleGuide() {
   return (
     <>
       <h1 className="page-title">Light Cycle Battle user guide</h1>
-      <p className="page-lede">Follow these steps to add the game to Zoom, host or join a round, and remove it from your account.</p>
+      <p className="page-lede">Follow these steps to add the game to Zoom, host and help others join a round. Also how to remove it from your account if needed.</p>
       <nav className="doc-jump-links" aria-label="On this page">
         <a href="#install">Install and authorize</a>
         <a href="#launch">Launch and play</a>
@@ -407,20 +407,22 @@ function LightCycleBattleGuide() {
         <section id="install" aria-labelledby="install-title">
           <h2 id="install-title">1. Install and authorize</h2>
           <p>
-            This game is locaed on the Zoom App Workplace. You will need to sign in to you Zoom account and purchase the game you want to
-            use for the game. Your organization may require a Zoom admin to approve the app.
-            You can <a href="#hosting-access">see how to check the price</a> before buying hosting access.
+            This game is located on the Zoom App Workplace. You will need to sign in to you Zoom account and install the game. Your organization may require a Zoom admin to approve the app.
+            <strong>A one time purchase is required to play this game.</strong>  
+            We built Light Cycle Battle with the goal of making team bonding easy, fun and accessible. Only the host needs to own the game. The invited players join for free. We don't post exact pricing because here because things can change. The official checkout page shows you your price and any applicable taxes. I can say our goal is to keep it below the price of going out for breakfast. 
+
           </p>
           <p className="doc-note">
             Light Cycle Battle is under Marketplace review. Until it’s publicly available, the
-            listing may only appear for Zoom accounts with access to the app.
+            listing may not appear
           </p>
           <ol>
-            <li>Open the <a href={zoomMarketplaceUrl}>Zoom App Marketplace</a> and sign in with the same Zoom account you use on desktop.</li>
-            <li>Search for <strong>Light Cycle Battle</strong> and open the listing by <strong>Nerd Metrics</strong>.</li>
+            <li>Open the <a href={zoomMarketplaceUrl}>Zoom App Marketplace</a> and sign in with your Zoom account</li>
+            <li>Search for <strong>Light Cycle Battle</strong> and open the listing</li>
             <li>Select <strong>Add</strong> or <strong>Install</strong>. If Zoom shows an admin approval request, select <strong>Request</strong> and wait for approval before continuing.</li>
             <li>Review the permissions on Zoom’s authorization screen, then select <strong>Allow</strong> if you agree. Follow any prompts to return to Zoom Workplace.</li>
-            <li>In Zoom Workplace, open <strong>Marketplace → My Library</strong> and check that <strong>Light Cycle Battle</strong> appears. Within a meeting, you can also find it under <strong>Apps → My Apps</strong>.</li>
+            <li>Open your Zoom Workplace, Then go to <strong>Marketplace → My Library</strong> and check that <strong>Light Cycle Battle</strong> appears to confirm it was installed. 
+            <li>Within a meeting, you can now find it under <strong>Apps → My Apps</strong>.</li>
           </ol>
           <GuideRecording
             id="marketplace-walkthrough"
@@ -429,7 +431,7 @@ function LightCycleBattleGuide() {
             alt="In the Zoom App Marketplace, search for Light Cycle Battle and select the result by Nerd Metrics to open the listing."
             width={1440}
             height={767}
-            note="This recording shows the listing from a Zoom account with pre-release access."
+            note="This recording shows how to verify you installed the game on your Zoom account"
           />
           <GuideRecording
             id="installation-check-walkthrough"
@@ -439,27 +441,32 @@ function LightCycleBattleGuide() {
             width={900}
             height={938}
           />
-          <p>Can’t find or authorize the app? See <a href="#troubleshooting">Troubleshooting</a>.</p>
+          <p>Are you getting stuck? See <a href="#troubleshooting">Troubleshooting</a>.</p>
         </section>
         <section id="launch" aria-labelledby="launch-title">
           <h2 id="launch-title">2. Launch and play</h2>
           <div id="hosting-access" className="doc-note hosting-note">
-            <p>
-              <strong>Hosting access is required to create a lobby. If you haven’t purchased it, select Get Hosting Access in the game to open Stripe Checkout in your browser.</strong>
-            </p>
-            <p>
-              Hosting is a one-time purchase. Stripe Checkout shows your price and any applicable
-              taxes before you pay. If your browser doesn’t open, select <strong>Open Checkout</strong> in the game.
-              After checkout, return to Zoom and select <strong>Check Hosting Access</strong>.
-            </p>
+
           </div>
-          <h3>Host a game from a Zoom meeting</h3>
+          <h3>Hosting a game from a Zoom meeting</h3>
           <ol>
-            <li>Start or join an active meeting in Zoom Workplace on desktop. In the meeting toolbar, open <strong>Apps</strong>. If the toolbar is crowded, check <strong>More</strong>.</li>
-            <li>Open <strong>My Apps</strong> and select <strong>Light Cycle Battle</strong>. It opens in the meeting side panel. If the game asks you to sign in, complete the Zoom prompt.</li>
-            <li>Enter a display name, set the player limit from 2 to 12 including yourself, and choose <strong>Time</strong> or <strong>Lives</strong>. Set the time limit or number of lives, then select <strong>Create Lobby</strong>.</li>
-            <li>Select <strong>Copy Lobby Link</strong> and paste it into meeting chat. If a copy field appears, copy the link from that field.</li>
-            <li>Wait until at least one guest joins and ask guests to select <strong>Ready</strong> on their screens. When your group is ready, select <strong>Start Game</strong>. Use the separate play window to steer your cycle. Keep the meeting side panel open while hosting.</li>
+            <li>Start or join a meeting in Zoom Workplace on desktop. 
+            <li>In the meeting toolbar, open <strong>Apps</strong>. If the toolbar is crowded, check <strong>More</strong> its usually like like three dots.</li>
+            <li>Open <strong>My Apps</strong> and select <strong>Light Cycle Battle</strong>. 
+            <li>It opens in the meeting side panel. If the game asks you to sign in, complete the Zoom prompt.</li>
+            <p>
+              <<strong>A one time purchase is required to play this game.</strong> If you haven’t purchased it, Launch the game and select Get Hosting Access. You will be redirected to Checkout in your browser.
+            </p>
+            <p>
+            If your browser doesn’t open, press <strong>Open Checkout</strong>
+              After checkout, return to your Zoom meeting and select <strong>Host</strong>.
+            </p>
+            <li>If you have hosting access you will be able to open the game set up page
+            <li>Enter a display name, set the player limit from 2 to 12 including which yourself, and choose a game mode<strong>Time</strong> or <strong>Lives</strong>
+            <li>Then select <strong>Create Lobby</strong>.</li>
+            <li>Press the <strong>Copy Lobby Link</strong> and paste it into meeting chat.
+            <li>Wait until at least one other player joins and to selects <strong>Ready</strong> on their screens. When your group is ready, <strong>Start Game</strong>. 
+              A new browser window will open where you play the game.
           </ol>
           <GuideRecording
             id="launch-walkthrough"
@@ -468,7 +475,7 @@ function LightCycleBattleGuide() {
             alt="Start a Zoom meeting, select More then Apps, open Light Cycle Battle, enter your settings, and select Create Lobby. The lobby displays Copy Lobby Link and Start Game."
             width={900}
             height={938}
-            note="This recording ends in the lobby. The host can start the round after at least one guest joins."
+            note="This recording shows you how to start a game"
           />
           <img
             className="lobby-screenshot"
@@ -480,9 +487,9 @@ function LightCycleBattleGuide() {
           />
           <h3>Join as a guest</h3>
           <ol>
-            <li>Open the host’s lobby link from meeting chat in a desktop browser. Browser guests can join without adding the app or purchasing hosting access.</li>
-            <li>Enter a display name and select <strong>Join Lobby</strong>. Select <strong>Ready</strong> to let the host know you’re set to play, then wait for them to start the round.</li>
-            <li>Click the game window if needed so it receives input from your keyboard.</li>
+            <li>Open the host’s lobby link from meeting chat in a desktop browser</li>
+            <li>Enter a display name and select <strong>Join Lobby</strong>. </li>
+            <li>Once game starts click the game window if needed so it receives input from your keyboard.</li>
           </ol>
           <h3>Controls and game modes</h3>
           <ul>
@@ -502,8 +509,8 @@ function LightCycleBattleGuide() {
           </ol>
           <h3>If guests can’t join or the play window won’t open</h3>
           <ul>
-            <li>Send the current link from <strong>Copy Lobby Link</strong> and check that the lobby has room. If a round has already started, create a new lobby before inviting more players.</li>
-            <li>Select <strong>Open Play Window</strong> in the host lobby if the separate play window didn’t open. If the game shows a private host play link, open it in your own browser. Share only the guest lobby link.</li>
+            <li>Try creating a new game and <strong>Copy Lobby Link</strong> again
+            <li>Check that the lobby has room. If a round has already started you cant join</li>
           </ul>
           <p>For help, email <a href="mailto:trevor@nerdmetrics.tech">trevor@nerdmetrics.tech</a> with the step you were on and any error message.</p>
         </section>
@@ -512,19 +519,18 @@ function LightCycleBattleGuide() {
           <h3>Why won’t Zoom open the app?</h3>
           <p>Fully quit and reopen Zoom Workplace, then try again. To apply any pending updates, open your profile picture menu and select <strong>Check for Updates</strong>. If that option is missing on a work computer, ask your IT team.</p>
           <h3>How do I know when to start the game?</h3>
-          <p><strong>Start Game</strong> becomes available once at least one other player joins your lobby. Ask that player to select <strong>Ready</strong> on their screen, then use the <strong>Guests ready</strong> count to see who’s set to play before you start.</p>
+          <p><strong>Start Game</strong> becomes available once at least one other player joins your lobby. Ask that player to select <strong>Ready</strong> on their screen</p>
           <h3>Why do I see Request or why is the game missing from My Apps?</h3>
-          <p><strong>Request</strong> means your Zoom admin needs to approve the app. If you already added the game, check <strong>Marketplace → My Library</strong> and make sure you’re signed in to the same Zoom account you used to authorize it. During review, the listing is only available to accounts with access.</p>
+          <p><strong>Request</strong> means your Zoom admin needs to approve the app. If you already added the game, check <strong>Marketplace → My Library</strong> and make sure you’re signed in to the same Zoom account you used to authorize it</p>
           <h3>Can I buy hosting access before installing?</h3>
-          <p>Install and authorize the app first, then open <a href="#hosting-access">Stripe Checkout from the game</a> to see the price before paying. That connects the purchase to the Zoom account you’ll use to host. Guests can join for free with the host’s lobby link.</p>
+          <p>No you must install it first. We wanted to make sure we link your purchase to the correct account. Install, open a zoom meeting authorize the app first, then open <a href="#hosting-access">Buy the game at Checkout and then you are ready to go</p>
         </section>
         <section id="uninstall" aria-labelledby="uninstall-title">
           <h2 id="uninstall-title">3. Uninstall and deauthorize</h2>
-          <p>If you joined as a browser guest, close the game tab to leave. These steps are for people who added the app to Zoom.</p>
+          <p>If you joined as guest, close the game browser tab to leave and your done. For those who installed the game you need to go to the managed apps section</p>
           <a className="button-primary doc-action" href={zoomInstalledAppsUrl}>Manage installed apps in Zoom</a>
           <ol>
-            <li>Finish your round and close the game. Open the link above and sign in to Zoom with the account that added it.</li>
-            <li>Open <strong>My Library</strong> if Zoom hasn’t already opened your installed apps. In the older layout, select <strong>Manage → Added Apps</strong>. In Zoom Workplace, close the listing window to return to <strong>Marketplace → My Library</strong>.</li>
+            <li>Open the link above and sign in to Zoom to manage your apps</li>
             <li>Find <strong>Light Cycle Battle</strong>. In the <strong>Actions</strong> column, open the <strong>More</strong> menu and select <strong>Remove</strong>. Some layouts show <strong>Remove</strong> directly.</li>
             <li>Choose a reason if you’d like, then select <strong>Remove</strong> again to confirm.</li>
           </ol>
@@ -532,7 +538,7 @@ function LightCycleBattleGuide() {
             Confirming <strong>Remove</strong> deauthorizes Light Cycle Battle. Zoom removes the app
             from your library and revokes its authorization for that Zoom account. To host again,
             add the app and authorize it again. If your Zoom admin added
-            the app for you and you can’t remove it, ask them to remove your access.
+            the app for you and you can’t remove it, ask your admin to remove it. 
           </p>
           <p>
             For information about records Nerd Metrics may retain, see the{' '}
