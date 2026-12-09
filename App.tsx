@@ -407,7 +407,7 @@ function LightCycleBattleGuide() {
         <section id="install" aria-labelledby="install-title">
           <h2 id="install-title">1. Install and authorize</h2>
           <p>
-            To host, use the Zoom Workplace desktop app and sign in to the Zoom account you want to
+            This game is locaed on the Zoom App Workplace. You will need to sign in to you Zoom account and purchase the game you want to
             use for the game. Your organization may require a Zoom admin to approve the app.
             You can <a href="#hosting-access">check the planned hosting price</a> before installing.
           </p>
