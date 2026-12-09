@@ -409,7 +409,7 @@ function LightCycleBattleGuide() {
           <p>
             This game is locaed on the Zoom App Workplace. You will need to sign in to you Zoom account and purchase the game you want to
             use for the game. Your organization may require a Zoom admin to approve the app.
-            You can <a href="#hosting-access">check the planned hosting price</a> before installing.
+            You can <a href="#hosting-access">see how to check the price</a> before buying hosting access.
           </p>
           <p className="doc-note">
             Light Cycle Battle is under Marketplace review. Until it’s publicly available, the
@@ -448,8 +448,8 @@ function LightCycleBattleGuide() {
               <strong>Hosting access is required to create a lobby. If you haven’t purchased it, select Get Hosting Access in the game to open Stripe Checkout in your browser.</strong>
             </p>
             <p>
-              The planned price is <strong>C$7.40 as a one-time purchase</strong>. Checkout shows
-              the total before you pay. If your browser doesn’t open, select <strong>Open Checkout</strong> in the game.
+              Hosting is a one-time purchase. Stripe Checkout shows your price and any applicable
+              taxes before you pay. If your browser doesn’t open, select <strong>Open Checkout</strong> in the game.
               After checkout, return to Zoom and select <strong>Check Hosting Access</strong>.
             </p>
           </div>
@@ -516,7 +516,7 @@ function LightCycleBattleGuide() {
           <h3>Why do I see Request or why is the game missing from My Apps?</h3>
           <p><strong>Request</strong> means your Zoom admin needs to approve the app. If you already added the game, check <strong>Marketplace → My Library</strong> and make sure you’re signed in to the same Zoom account you used to authorize it. During review, the listing is only available to accounts with access.</p>
           <h3>Can I buy hosting access before installing?</h3>
-          <p>Install and authorize the app first, then open checkout from the game. That connects the purchase to the Zoom account you’ll use to host. Guests can join for free with the host’s lobby link.</p>
+          <p>Install and authorize the app first, then open <a href="#hosting-access">Stripe Checkout from the game</a> to see the price before paying. That connects the purchase to the Zoom account you’ll use to host. Guests can join for free with the host’s lobby link.</p>
         </section>
         <section id="uninstall" aria-labelledby="uninstall-title">
           <h2 id="uninstall-title">3. Uninstall and deauthorize</h2>
