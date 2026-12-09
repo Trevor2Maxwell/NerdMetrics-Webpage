@@ -408,14 +408,12 @@ function LightCycleBattleGuide() {
         <section id="install" aria-labelledby="install-title">
           <h2 id="install-title">1. Install and authorize</h2>
           <p>
-            To install Light Cycle Battle, sign in to Zoom Workplace. Your organization may require
-            a Zoom admin to approve the app.
+             Your organization may require
           </p>
           <p>
             We built Light Cycle Battle to make team bonding easy, fun, and accessible.
             {' '}<strong>Only the host makes a one-time purchase. Invited players join for free.</strong>
             {' '}Our goal is to keep hosting below the cost of going out for breakfast.
-            {' '}<a href="#hosting-access">Stripe Checkout</a> shows your price and any applicable taxes before you pay.
           </p>
           <p className="doc-note marketplace-notice">
             Light Cycle Battle is under Marketplace review. Until it’s publicly available, the
