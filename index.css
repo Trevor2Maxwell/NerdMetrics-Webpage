@@ -280,10 +280,41 @@ a { color: inherit; text-decoration: none; }
 .doc-content li + li { margin-top: 5px; }
 .doc-jump-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 22px; font-size: 14px; }
 .doc-jump-links a { color: var(--blue-dark); text-decoration: underline; text-underline-offset: 3px; }
+.doc-folder { max-width: 920px; }
+.doc-game-tabs { display: flex; flex-wrap: wrap; gap: 5px; padding-left: 8px; }
+.doc-game-tabs a {
+  position: relative;
+  padding: 10px clamp(8px, 2vw, 17px);
+  border: 1px solid #9ab7cf;
+  border-radius: 9px 12px 0 0;
+  background: var(--blue-soft);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.doc-game-tabs a[aria-current='page'] {
+  z-index: 1;
+  margin-bottom: -1px;
+  border-bottom-color: var(--surface);
+  background: var(--surface);
+}
+.doc-game-tabs a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.doc-folder-content {
+  padding: clamp(16px, 4vw, 34px);
+  border: 1px solid #9ab7cf;
+  border-radius: 3px 7px 7px;
+  background: var(--surface);
+}
+.doc-folder-content .doc-content section:last-child { padding-bottom: 0; margin-bottom: 0; }
 .game-documentation h2 { font: 800 34px/1.1 var(--display); }
 .game-documentation h3 { margin: 24px 0 8px; font-size: 17px; }
 .game-documentation ul { padding-left: 21px; }
 .game-documentation .doc-note, .doc-walkthrough { padding: 16px; border: 1px solid var(--line); border-radius: 3px; background: var(--surface); }
+.hosting-note p { margin: 0; }
+.hosting-note p + p { margin-top: 8px; }
+.hosting-note strong { color: var(--ink); }
+.doc-content .doc-action { color: var(--ink); text-decoration: none; margin: 4px 0; }
 .doc-walkthrough { margin: 24px 0; }
 .doc-walkthrough figcaption { margin-bottom: 8px; font-weight: 700; }
 .doc-walkthrough p { margin: 6px 0 12px; }

@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { Link, Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
+import { Link, Route, Switch, useLocation, useSearch, Router as WouterRouter } from 'wouter';
 import { ArrowRight, Menu, X } from 'lucide-react';
 
 const brandName = 'Nerd Metrics Games';
@@ -222,6 +222,7 @@ const lightCycleBattle = {
   icon: '/games/light-cycle-battle/icon.png',
 };
 const zoomMarketplaceUrl = 'https://marketplace.zoom.us/';
+const zoomInstalledAppsUrl = 'https://marketplace.zoom.us/user/installed';
 
 const games: Game[] = [
   lightCycleBattle,
@@ -388,19 +389,19 @@ function GuideRecording({ id, title, src, alt, width, height, note }: GuideRecor
   );
 }
 
-function Documentation() {
+function LightCycleBattleGuide() {
   const gamePath = `${import.meta.env.BASE_URL}games/light-cycle-battle/`;
 
   return (
-    <main id="main-content" className="page-wrap">
-      <p className="eyebrow">Documentation</p>
+    <>
       <h1 className="page-title">Light Cycle Battle user guide</h1>
       <p className="page-lede">Follow these steps to add the game to Zoom, host or join a round, and remove it from your account.</p>
       <nav className="doc-jump-links" aria-label="On this page">
         <a href="#install">Install and authorize</a>
         <a href="#launch">Launch and play</a>
         <a href="#troubleshooting">Troubleshooting</a>
-        <a href="#uninstall">Uninstall</a>
+        <a href="#faq">FAQ</a>
+        <a href="#uninstall">Uninstall and deauthorize</a>
       </nav>
       <article className="doc-content game-documentation">
         <section id="install" aria-labelledby="install-title">
@@ -408,6 +409,7 @@ function Documentation() {
           <p>
             To host, use the Zoom Workplace desktop app and sign in to the Zoom account you want to
             use for the game. Your organization may require a Zoom admin to approve the app.
+            You can <a href="#hosting-access">check the planned hosting price</a> before installing.
           </p>
           <p className="doc-note">
             Light Cycle Battle is under Marketplace review. Until it’s publicly available, the
@@ -441,13 +443,23 @@ function Documentation() {
         </section>
         <section id="launch" aria-labelledby="launch-title">
           <h2 id="launch-title">2. Launch and play</h2>
+          <div id="hosting-access" className="doc-note hosting-note">
+            <p>
+              <strong>Hosting access is required to create a lobby. If you haven’t purchased it, select Get Hosting Access in the game to open Stripe Checkout in your browser.</strong>
+            </p>
+            <p>
+              The planned price is <strong>C$7.40 as a one-time purchase</strong>. Checkout shows
+              the total before you pay. If your browser doesn’t open, select <strong>Open Checkout</strong> in the game.
+              After checkout, return to Zoom and select <strong>Check Hosting Access</strong>.
+            </p>
+          </div>
           <h3>Host a game from a Zoom meeting</h3>
           <ol>
             <li>Start or join an active meeting in Zoom Workplace on desktop. In the meeting toolbar, open <strong>Apps</strong>. If the toolbar is crowded, check <strong>More</strong>.</li>
             <li>Open <strong>My Apps</strong> and select <strong>Light Cycle Battle</strong>. It opens in the meeting side panel. If the game asks you to sign in, complete the Zoom prompt.</li>
             <li>Enter a display name, set the player limit from 2 to 12 including yourself, and choose <strong>Time</strong> or <strong>Lives</strong>. Set the time limit or number of lives, then select <strong>Create Lobby</strong>.</li>
             <li>Select <strong>Copy Lobby Link</strong> and paste it into meeting chat. If a copy field appears, copy the link from that field.</li>
-            <li>Once at least one guest has joined and your group is ready, select <strong>Start Game</strong>. Use the separate play window to steer your cycle. Keep the meeting side panel open while hosting.</li>
+            <li>Wait until at least one guest joins and ask guests to select <strong>Ready</strong> on their screens. When your group is ready, select <strong>Start Game</strong>. Use the separate play window to steer your cycle. Keep the meeting side panel open while hosting.</li>
           </ol>
           <GuideRecording
             id="launch-walkthrough"
@@ -469,7 +481,7 @@ function Documentation() {
           <h3>Join as a guest</h3>
           <ol>
             <li>Open the host’s lobby link from meeting chat in a desktop browser. Browser guests can join without adding the app or purchasing hosting access.</li>
-            <li>Enter a display name and select <strong>Join Lobby</strong>. Wait for the host to start the round.</li>
+            <li>Enter a display name and select <strong>Join Lobby</strong>. Select <strong>Ready</strong> to let the host know you’re set to play, then wait for them to start the round.</li>
             <li>Click the game window if needed so it receives input from your keyboard.</li>
           </ol>
           <h3>Controls and game modes</h3>
@@ -482,27 +494,44 @@ function Documentation() {
         </section>
         <section id="troubleshooting" aria-labelledby="troubleshooting-title">
           <h2 id="troubleshooting-title">Troubleshooting</h2>
+          <h3>If you can’t create a game session</h3>
+          <ol>
+            <li><strong>Check your internet connection.</strong> Run a speed test on the computer you’re hosting from. Aim for a stable connection of at least 15 Mbps for hosting while on Zoom. If your connection is dropping, move closer to your router or try a wired connection.</li>
+            <li><strong>Launch from inside your meeting.</strong> Start or join a meeting in the Zoom Workplace desktop app. Open <strong>Apps → My Apps → Light Cycle Battle</strong>. If you don’t see <strong>Apps</strong>, check <strong>More</strong> in the meeting toolbar.</li>
+            <li><strong>Check hosting access.</strong> Use the same Zoom account you used to purchase access. If you just paid, return to the game and select <strong>Check Hosting Access</strong>. If access still doesn’t appear, email support with your receipt.</li>
+          </ol>
+          <h3>If guests can’t join or the play window won’t open</h3>
           <ul>
-            <li><strong>The listing is missing or Zoom shows Request.</strong> Confirm you’re signed in to the right Zoom account. During review, use an account with access to the app. On a managed account, ask your Zoom admin to approve it.</li>
-            <li><strong>The game is missing from My Apps.</strong> Check that you completed authorization, then reopen Zoom Workplace with the same account. If you don’t see Apps in your meeting, check More or ask your Zoom admin whether Apps are enabled.</li>
-            <li><strong>Create Lobby is unavailable.</strong> Launch the app from Apps inside an active Zoom meeting and check that you’re signed in with the account that has hosting access.</li>
-            <li><strong>Guests can’t join or Start Game is disabled.</strong> Share the current lobby link and check that there’s room for another player. At least one guest must join before the host can start. If a round is already underway, open a lobby for a new round.</li>
-            <li><strong>The host’s play window didn’t open.</strong> Select <strong>Open Play Window</strong> in the host lobby. If the app shows a private host play link, open it in your own browser. Share only the guest lobby link in chat.</li>
+            <li>Send the current link from <strong>Copy Lobby Link</strong> and check that the lobby has room. If a round has already started, create a new lobby before inviting more players.</li>
+            <li>Select <strong>Open Play Window</strong> in the host lobby if the separate play window didn’t open. If the game shows a private host play link, open it in your own browser. Share only the guest lobby link.</li>
           </ul>
           <p>For help, email <a href="mailto:trevor@nerdmetrics.tech">trevor@nerdmetrics.tech</a> with the step you were on and any error message.</p>
         </section>
+        <section id="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">Frequently asked questions</h2>
+          <h3>Why won’t Zoom open the app?</h3>
+          <p>Fully quit and reopen Zoom Workplace, then try again. To apply any pending updates, open your profile picture menu and select <strong>Check for Updates</strong>. If that option is missing on a work computer, ask your IT team.</p>
+          <h3>How do I know when to start the game?</h3>
+          <p><strong>Start Game</strong> becomes available once at least one other player joins your lobby. Ask that player to select <strong>Ready</strong> on their screen, then use the <strong>Guests ready</strong> count to see who’s set to play before you start.</p>
+          <h3>Why do I see Request or why is the game missing from My Apps?</h3>
+          <p><strong>Request</strong> means your Zoom admin needs to approve the app. If you already added the game, check <strong>Marketplace → My Library</strong> and make sure you’re signed in to the same Zoom account you used to authorize it. During review, the listing is only available to accounts with access.</p>
+          <h3>Can I buy hosting access before installing?</h3>
+          <p>Install and authorize the app first, then open checkout from the game. That connects the purchase to the Zoom account you’ll use to host. Guests can join for free with the host’s lobby link.</p>
+        </section>
         <section id="uninstall" aria-labelledby="uninstall-title">
-          <h2 id="uninstall-title">3. Uninstall and disconnect</h2>
+          <h2 id="uninstall-title">3. Uninstall and deauthorize</h2>
           <p>If you joined as a browser guest, close the game tab to leave. These steps are for people who added the app to Zoom.</p>
+          <a className="button-primary doc-action" href={zoomInstalledAppsUrl}>Manage installed apps in Zoom</a>
           <ol>
-            <li>Finish your round and close the game. Sign in to the <a href={zoomMarketplaceUrl}>Zoom App Marketplace</a> with the account that added it.</li>
-            <li>Open <strong>My Library</strong>. In the older Marketplace layout, select <strong>Manage → Added Apps</strong>.</li>
-            <li>Find <strong>Light Cycle Battle</strong>. Open the <strong>More</strong> menu for that entry if needed, then select <strong>Remove</strong>.</li>
+            <li>Finish your round and close the game. Open the link above and sign in to Zoom with the account that added it.</li>
+            <li>Open <strong>My Library</strong> if Zoom hasn’t already opened your installed apps. In the older layout, select <strong>Manage → Added Apps</strong>. In Zoom Workplace, close the listing window to return to <strong>Marketplace → My Library</strong>.</li>
+            <li>Find <strong>Light Cycle Battle</strong>. In the <strong>Actions</strong> column, open the <strong>More</strong> menu and select <strong>Remove</strong>. Some layouts show <strong>Remove</strong> directly.</li>
             <li>Choose a reason if you’d like, then select <strong>Remove</strong> again to confirm.</li>
           </ol>
           <p>
-            Zoom removes the app from your library and revokes its authorization for that Zoom
-            account. To host again, add the app and authorize it again. If your Zoom admin added
+            Confirming <strong>Remove</strong> deauthorizes Light Cycle Battle. Zoom removes the app
+            from your library and revokes its authorization for that Zoom account. To host again,
+            add the app and authorize it again. If your Zoom admin added
             the app for you and you can’t remove it, ask them to remove your access.
           </p>
           <p>
@@ -515,6 +544,41 @@ function Documentation() {
             <a href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0062865">Zoom’s guide to adding and removing apps</a>
           </p>
         </section>
+      </article>
+    </>
+  );
+}
+
+function Documentation() {
+  const drawingGuideSelected = new URLSearchParams(useSearch()).get('game') === 'drawing-telephone';
+
+  return (
+    <main id="main-content" className="page-wrap">
+      <p className="eyebrow">Documentation</p>
+      <div className="doc-folder">
+        <nav className="doc-game-tabs" aria-label="Game documentation">
+          <Link href="/documentation" aria-current={drawingGuideSelected ? undefined : 'page'}>
+            Light Cycle Battle
+          </Link>
+          <Link
+            href="/documentation?game=drawing-telephone"
+            aria-current={drawingGuideSelected ? 'page' : undefined}
+          >
+            Drawing Telephone
+          </Link>
+        </nav>
+        <div className="doc-folder-content">
+          {drawingGuideSelected ? (
+            <>
+              <h1 className="page-title">Drawing Telephone user guide</h1>
+              <p className="page-lede">Under construction.</p>
+            </>
+          ) : (
+            <LightCycleBattleGuide />
+          )}
+        </div>
+      </div>
+      <div className="doc-content game-documentation">
         <section id="security-overview">
           <h2>Nerd Metrics security policy</h2>
           <p>
@@ -536,7 +600,7 @@ function Documentation() {
             and when you noticed it. Leave out passwords, sign-in codes, and payment details.
           </p>
         </section>
-      </article>
+      </div>
     </main>
   );
 }
