@@ -234,6 +234,7 @@ const games: Game[] = [
   {
     name: 'Drawing Telephone',
     category: 'Creative',
+    icon: '/games/drawing-telephone/icon.png',
     description: 'Take turns drawing prompts and guessing what others drew. See how the original idea changes as it passes around the group.',
     workInProgress: true,
   },
@@ -280,22 +281,28 @@ function Library() {
       </div>
 
       <div className="game-grid" aria-live="polite">
-        {visibleGames.map((game) => (
-          <article className={`game-card${game.path ? ' game-card--linked' : ''}`} key={game.name}>
-            <span className="game-tag">{game.category}</span>
-            <h2>
-              {game.path ? (
-                <Link className="game-title-link" href={game.path}>
-                  {game.icon && <img className="game-icon" src={game.icon} alt="" width={36} height={36} />}
-                  {game.name}
-                </Link>
-              ) : game.name}
-            </h2>
-            <p>{game.description}</p>
-            {game.workInProgress && <span className="game-status">Work in progress</span>}
-            {game.path && <GamePolicyLinks path={game.path} />}
-          </article>
-        ))}
+        {visibleGames.map((game) => {
+          const title = (
+            <>
+              {game.icon && <img className="game-icon" src={game.icon} alt="" width={36} height={36} />}
+              {game.name}
+            </>
+          );
+
+          return (
+            <article className={`game-card${game.path ? ' game-card--linked' : ''}`} key={game.name}>
+              <span className="game-tag">{game.category}</span>
+              <h2 className={!game.path && game.icon ? 'game-title' : undefined}>
+                {game.path ? (
+                  <Link className="game-title-link" href={game.path}>{title}</Link>
+                ) : title}
+              </h2>
+              <p>{game.description}</p>
+              {game.workInProgress && <span className="game-status">Work in progress</span>}
+              {game.path && <GamePolicyLinks path={game.path} />}
+            </article>
+          );
+        })}
       </div>
     </main>
   );
