@@ -394,8 +394,9 @@ function LightCycleBattleGuide() {
 
   return (
     <>
-      <h1 className="page-title">Light Cycle Battle user guide</h1>
-      <p className="page-lede">Follow these steps to add the game to Zoom, host and help others join a round. Also how to remove it from your account if needed.</p>
+      <h1 className="page-title">Light Cycle Battle </h1>
+        <h2 User Guide</h2>
+      <p className="page-lede">Follow the steps below to add the game to your Zoom account, host and help others join a game.</p>
       <nav className="doc-jump-links" aria-label="On this page">
         <a href="#install">Install and authorize</a>
         <a href="#launch">Launch and play</a>
@@ -407,9 +408,10 @@ function LightCycleBattleGuide() {
         <section id="install" aria-labelledby="install-title">
           <h2 id="install-title">1. Install and authorize</h2>
           <p>
-            This game is located on the Zoom App Workplace. You will need to sign in to you Zoom account and install the game. Your organization may require a Zoom admin to approve the app.
-            <strong>A one time purchase is required to play this game.</strong>  
+            This game is located on the Zoom App Workplace. You will need to sign in to your Zoom account and install the game. Your organization may require a Zoom admin to approve the app.</p>
+          <p> <strong>A one time purchase is required to play this game.</strong>  
             We built Light Cycle Battle with the goal of making team bonding easy, fun and accessible. Only the host needs to own the game. The invited players join for free. We don't post exact pricing because here because things can change. The official checkout page shows you your price and any applicable taxes. I can say our goal is to keep it below the price of going out for breakfast. 
+          </p>
 
           </p>
           <p className="doc-note">
