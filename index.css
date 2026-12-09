@@ -7,6 +7,7 @@
   --line: #7697b8;
   --surface: #fff8e8;
   --page: #d6e8f6;
+  --deep-blue: #172c4a;
   --display: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
   --label: 'IBM Plex Mono', Consolas, monospace;
   font-family: Inter, Arial, sans-serif;
@@ -167,7 +168,7 @@ a { color: inherit; text-decoration: none; }
 .couch-caption-arrow { width: clamp(20px, 3vw, 36px); height: auto; color: var(--blue-dark); }
 
 .investment-band {
-  background: linear-gradient(135deg, #355d87 0%, #203c60 58%, #172c4a 100%);
+  background: linear-gradient(135deg, #355d87 0%, #203c60 58%, var(--deep-blue) 100%);
   color: var(--surface);
 }
 .investment-layout {
@@ -280,6 +281,10 @@ a { color: inherit; text-decoration: none; }
 .doc-content li + li { margin-top: 5px; }
 .doc-jump-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 22px; font-size: 14px; }
 .doc-jump-links a { color: var(--blue-dark); text-decoration: underline; text-underline-offset: 3px; }
+.site-shell--documentation { background: var(--deep-blue); }
+.documentation-page > .eyebrow, .site-shell--documentation .site-footer { color: var(--page); }
+.site-shell--documentation .site-footer a:hover { color: var(--surface); }
+.site-shell--documentation .site-footer a:focus-visible { outline-color: var(--page); }
 .doc-folder { max-width: 920px; }
 .doc-game-tabs { display: flex; flex-wrap: wrap; gap: 5px; padding-left: 8px; }
 .doc-game-tabs a {
@@ -296,21 +301,30 @@ a { color: inherit; text-decoration: none; }
 .doc-game-tabs a[aria-current='page'] {
   z-index: 1;
   margin-bottom: -1px;
-  border-bottom-color: var(--surface);
-  background: var(--surface);
+  border-bottom-color: var(--page);
+  background: var(--page);
 }
 .doc-game-tabs a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .doc-folder-content {
   padding: clamp(16px, 4vw, 34px);
   border: 1px solid #9ab7cf;
   border-radius: 3px 7px 7px;
-  background: var(--surface);
+  background: var(--page);
 }
 .doc-folder-content .doc-content section:last-child { padding-bottom: 0; margin-bottom: 0; }
+.doc-security { max-width: 920px; }
+.doc-security section { max-width: 720px; padding-bottom: 0; margin-bottom: 0; }
+.doc-guide-subtitle { margin: 10px 0 0; font: 700 28px/1.15 var(--display); }
 .game-documentation h2 { font: 800 34px/1.1 var(--display); }
 .game-documentation h3 { margin: 24px 0 8px; font-size: 17px; }
 .game-documentation ul { padding-left: 21px; }
 .game-documentation .doc-note, .doc-walkthrough { padding: 16px; border: 1px solid var(--line); border-radius: 3px; background: var(--surface); }
+.game-documentation .marketplace-notice {
+  padding-left: 25px;
+  border-color: #a6751b;
+  background: repeating-linear-gradient(135deg, #805a13 0 5px, #ffd368 5px 10px) left / 8px 100% no-repeat, #ffdf80;
+  color: var(--ink);
+}
 .hosting-note p { margin: 0; }
 .hosting-note p + p { margin-top: 8px; }
 .hosting-note strong { color: var(--ink); }
