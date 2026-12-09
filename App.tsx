@@ -351,8 +351,44 @@ function LightCycleBattle() {
   );
 }
 
+type GuideRecordingProps = {
+  id: string;
+  title: string;
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  note?: string;
+};
+
+function GuideRecording({ id, title, src, alt, width, height, note }: GuideRecordingProps) {
+  const [playing, setPlaying] = useState(false);
+  const action = playing ? 'Stop GIF' : 'Play GIF';
+
+  return (
+    <figure className="doc-walkthrough" aria-labelledby={`${id}-caption`}>
+      <figcaption id={`${id}-caption`}>{title}</figcaption>
+      {note && <p>{note}</p>}
+      <button
+        type="button"
+        className="button-primary"
+        aria-label={`${action}: ${title}`}
+        aria-expanded={playing}
+        aria-controls={id}
+        onClick={() => setPlaying(isPlaying => !isPlaying)}
+      >
+        {action}
+      </button>
+      <div id={id} hidden={!playing}>
+        {playing && (
+          <img src={src} alt={alt} className="lobby-screenshot" width={width} height={height} />
+        )}
+      </div>
+    </figure>
+  );
+}
+
 function Documentation() {
-  const [showMarketplaceGif, setShowMarketplaceGif] = useState(false);
   const gamePath = `${import.meta.env.BASE_URL}games/light-cycle-battle/`;
 
   return (
@@ -382,32 +418,25 @@ function Documentation() {
             <li>Search for <strong>Light Cycle Battle</strong> and open the listing by <strong>Nerd Metrics</strong>.</li>
             <li>Select <strong>Add</strong> or <strong>Install</strong>. If Zoom shows an admin approval request, select <strong>Request</strong> and wait for approval before continuing.</li>
             <li>Review the permissions on Zoom’s authorization screen, then select <strong>Allow</strong> if you agree. Follow any prompts to return to Zoom Workplace.</li>
-            <li>In Zoom Workplace, check that Light Cycle Battle appears in <strong>Apps → My Apps</strong>.</li>
+            <li>In Zoom Workplace, open <strong>Marketplace → My Library</strong> and check that <strong>Light Cycle Battle</strong> appears. Within a meeting, you can also find it under <strong>Apps → My Apps</strong>.</li>
           </ol>
-          <figure className="doc-walkthrough">
-            <figcaption>Find and open the Marketplace listing</figcaption>
-            <p>This recording shows the listing from a Zoom account with pre-release access.</p>
-            <button
-              type="button"
-              className="button-primary"
-              aria-expanded={showMarketplaceGif}
-              aria-controls="marketplace-walkthrough"
-              onClick={() => setShowMarketplaceGif(isShown => !isShown)}
-            >
-              {showMarketplaceGif ? 'Stop GIF' : 'Play GIF'}
-            </button>
-            <div id="marketplace-walkthrough" hidden={!showMarketplaceGif}>
-              {showMarketplaceGif && (
-                <img
-                  src={`${gamePath}find-marketplace-listing.gif`}
-                  alt="In the Zoom App Marketplace, search for Light Cycle Battle and select the result by Nerd Metrics to open the listing."
-                  className="lobby-screenshot"
-                  width={1440}
-                  height={767}
-                />
-              )}
-            </div>
-          </figure>
+          <GuideRecording
+            id="marketplace-walkthrough"
+            title="Find and open the Marketplace listing"
+            src={`${gamePath}find-marketplace-listing.gif`}
+            alt="In the Zoom App Marketplace, search for Light Cycle Battle and select the result by Nerd Metrics to open the listing."
+            width={1440}
+            height={767}
+            note="This recording shows the listing from a Zoom account with pre-release access."
+          />
+          <GuideRecording
+            id="installation-check-walkthrough"
+            title="Check that Light Cycle Battle is installed"
+            src={`${gamePath}check-installation.gif`}
+            alt="In Zoom Workplace, open Marketplace, choose My Library, and check that Light Cycle Battle is listed."
+            width={900}
+            height={938}
+          />
           <p>Can’t find or authorize the app? See <a href="#troubleshooting">Troubleshooting</a>.</p>
         </section>
         <section id="launch" aria-labelledby="launch-title">
@@ -420,6 +449,15 @@ function Documentation() {
             <li>Select <strong>Copy Lobby Link</strong> and paste it into meeting chat. If a copy field appears, copy the link from that field.</li>
             <li>Once at least one guest has joined and your group is ready, select <strong>Start Game</strong>. Use the separate play window to steer your cycle. Keep the meeting side panel open while hosting.</li>
           </ol>
+          <GuideRecording
+            id="launch-walkthrough"
+            title="Open the game in Zoom and create a lobby"
+            src={`${gamePath}launch-and-create-lobby.gif`}
+            alt="Start a Zoom meeting, select More then Apps, open Light Cycle Battle, enter your settings, and select Create Lobby. The lobby displays Copy Lobby Link and Start Game."
+            width={900}
+            height={938}
+            note="This recording ends in the lobby. The host can start the round after at least one guest joins."
+          />
           <img
             className="lobby-screenshot"
             src={`${gamePath}create-lobby.png`}

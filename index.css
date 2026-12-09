@@ -285,7 +285,7 @@ a { color: inherit; text-decoration: none; }
 .game-documentation ul { padding-left: 21px; }
 .game-documentation .doc-note, .doc-walkthrough { padding: 16px; border: 1px solid var(--line); border-radius: 3px; background: var(--surface); }
 .doc-walkthrough { margin: 24px 0; }
-.doc-walkthrough figcaption { font-weight: 700; }
+.doc-walkthrough figcaption { margin-bottom: 8px; font-weight: 700; }
 .doc-walkthrough p { margin: 6px 0 12px; }
 .lobby-screenshot { display: block; width: 100%; height: auto; margin-top: 20px; border-radius: 12px; }
 
