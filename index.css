@@ -7,6 +7,7 @@
   --line: #7697b8;
   --surface: #fff8e8;
   --page: #d6e8f6;
+  --middle-blue: #c4d9ee;
   --deep-blue: #172c4a;
   --display: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
   --label: 'IBM Plex Mono', Consolas, monospace;
@@ -142,7 +143,7 @@ a { color: inherit; text-decoration: none; }
 .meeple-steps strong { display: block; margin-bottom: 3px; font: 700 24px/1.12 var(--display); }
 .meeple-steps span { display: block; color: var(--muted); font-size: 13px; line-height: 1.5; }
 
-.couch-section { background: #c4d9ee; border-top: 1px solid var(--line); }
+.couch-section { background: var(--middle-blue); border-top: 1px solid var(--line); }
 .couch-explainer {
   width: min(100% - 48px, 1120px);
   margin: 0 auto;
@@ -230,6 +231,7 @@ a { color: inherit; text-decoration: none; }
 .page-wrap { width: min(100% - 48px, 1120px); flex: 1; margin: 0 auto; padding: 64px 0 90px; }
 .page-title { max-width: 670px; margin: 0; font: 800 clamp(52px, 6vw, 78px)/1.06 var(--display); letter-spacing: -.012em; }
 .page-lede { max-width: 600px; margin: 15px 0 0; color: var(--muted); font-size: 16px; line-height: 1.65; }
+.site-shell:has(.about-page) { background: var(--middle-blue); }
 .about-page {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(220px, 270px);
@@ -249,7 +251,14 @@ a { color: inherit; text-decoration: none; }
 }
 .about-copy .page-lede:first-child { margin-top: 0; }
 .about-copy .button-primary { margin-top: 24px; }
-.about-logo { display: block; width: clamp(160px, 26vw, 256px); height: auto; justify-self: center; }
+.about-logo {
+  display: block;
+  width: clamp(160px, 26vw, 256px);
+  height: auto;
+  justify-self: center;
+  border-radius: 21%;
+  background: var(--surface);
+}
 .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 22px; }
 .filter-button { padding: 9px 14px; border: 1px solid var(--line); border-radius: 3px; background: var(--surface); color: var(--muted); font-size: 13px; transition: border-color .18s, background .18s, color .18s; }
 .filter-button:hover, .filter-button.selected { border-color: var(--blue); background: var(--blue); color: white; }
