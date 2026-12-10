@@ -110,7 +110,7 @@ export default {
     } catch (error) {
       const code = error instanceof Error && 'code' in error ? error.code : 'unknown';
       console.error('Support email failed', code);
-      return supportResponse(503, 'We couldn’t send your request. Try again or email support directly.');
+      return supportResponse(503, 'We couldn’t send your request. Please try again in a moment.');
     }
     return supportResponse(200, 'Your support request was sent.');
   },

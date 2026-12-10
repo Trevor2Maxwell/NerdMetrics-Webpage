@@ -1,8 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { supportEndpoint, supportLimits, supportTopics } from './support-request';
 
-const supportEmail = 'trevor@nerdmetrics.tech';
-
 type Submission = {
   state: 'idle' | 'sending' | 'sent' | 'error';
   message?: string;
@@ -37,7 +35,7 @@ export default function SupportForm() {
     } catch {
       setSubmission({
         state: 'error',
-        message: 'We couldn’t send your request. Try again or email support directly.',
+        message: 'We couldn’t send your request. Please try again in a moment.',
       });
     } finally {
       pending.current = false;
@@ -78,7 +76,6 @@ export default function SupportForm() {
           {submission.message && <p>{submission.message}</p>}
         </div>
       </form>
-      <p>You can also email <a href={'mailto:' + supportEmail}>{supportEmail}</a>.</p>
     </section>
   );
 }
