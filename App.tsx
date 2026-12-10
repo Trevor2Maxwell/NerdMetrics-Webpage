@@ -201,7 +201,7 @@ function About() {
       </div>
       <img
         className="about-logo"
-        src={brandLogo}
+        src={`${import.meta.env.BASE_URL}nerd-metrics-games-about-mark.png`}
         alt="Blue bar chart and teal arcade joystick"
         width={256}
         height={256}
