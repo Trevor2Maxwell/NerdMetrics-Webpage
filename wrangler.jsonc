@@ -1,0 +1,21 @@
+{
+  "name": "nerdmetrics-webpage",
+  "main": "./support-worker.ts",
+  "compatibility_date": "2026-12-09",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/support"]
+  },
+  "vars": {
+    "SUPPORT_FROM": "requests@support.nerdmetrics.tech",
+    "SUPPORT_TO": "trevor@nerdmetrics.tech"
+  },
+  "send_email": [
+    { "name": "SUPPORT_EMAIL", "destination_address": "trevor@nerdmetrics.tech" }
+  ],
+  "ratelimits": [
+    { "name": "SUPPORT_RATE_LIMIT", "namespace_id": "742605", "simple": { "limit": 8, "period": 60 } }
+  ]
+}

@@ -1,9 +1,11 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link, Route, Switch, useLocation, useSearch, Router as WouterRouter } from 'wouter';
 import { ArrowRight, Menu, X } from 'lucide-react';
+import SupportForm from './SupportForm';
 
 const brandName = 'Nerd Metrics Games';
 const brandLogo = `${import.meta.env.BASE_URL}nerd-metrics-games-logo.png`;
+const supportUrl = `${import.meta.env.BASE_URL}documentation#support`;
 
 function Brand() {
   return (
@@ -58,7 +60,10 @@ function Footer() {
   return (
     <footer className="site-footer">
       <span>© {new Date().getFullYear()} {brandName}</span>
-      <a href={`${import.meta.env.BASE_URL}guides/zoom-team-building-games/`}>Team-building guide</a>
+      <nav aria-label="Footer">
+        <a href={supportUrl}>Contact Support</a>
+        <a href={`${import.meta.env.BASE_URL}guides/zoom-team-building-games/`}>Team-building guide</a>
+      </nav>
     </footer>
   );
 }
@@ -348,6 +353,7 @@ function LightCycleBattle() {
       </section>
 
       <GamePolicyLinks path={lightCycleBattle.path} />
+      <p className="doc-content">Need a hand setting up? <a href={supportUrl}>Contact Support</a>.</p>
     </main>
   );
 }
@@ -403,6 +409,7 @@ function LightCycleBattleGuide() {
         <a href="#troubleshooting">Troubleshooting</a>
         <a href="#faq">FAQ</a>
         <a href="#uninstall">Uninstall and deauthorize</a>
+        <a href="#support">Contact Support</a>
       </nav>
       <article className="doc-content game-documentation">
         <section id="install" aria-labelledby="install-title">
@@ -506,7 +513,7 @@ function LightCycleBattleGuide() {
           <ol>
             <li><strong>Check your internet connection.</strong> Run a speed test on the computer you’re hosting from. Aim for a stable connection of at least 15 Mbps for hosting while on Zoom. If your connection is dropping, move closer to your router or try a wired connection.</li>
             <li><strong>Launch from inside your meeting.</strong> Start or join a meeting in the Zoom Workplace desktop app. Open <strong>Apps → My Apps → Light Cycle Battle</strong>. If you don’t see <strong>Apps</strong>, check <strong>More</strong> in the meeting toolbar.</li>
-            <li><strong>Check hosting access.</strong> Use the same Zoom account you used to purchase access. If you just paid, return to the game and select <strong>Check Hosting Access</strong>. If access still doesn’t appear, email support with your receipt.</li>
+            <li><strong>Check hosting access.</strong> Use the same Zoom account you used to purchase access. If you just paid, return to the game and select <strong>Check Hosting Access</strong>. If access still doesn’t appear, <a href="#support">contact support</a> with your receipt number.</li>
           </ol>
           <h3>If guests can’t join or the play window won’t open</h3>
           <ul>
@@ -514,7 +521,7 @@ function LightCycleBattleGuide() {
             <li>Check that the lobby has room. If the round has already started, join the next lobby.</li>
             <li>If the host’s play window didn’t open, select <strong>Open Play Window</strong> in the lobby.</li>
           </ul>
-          <p>For help, email <a href="mailto:trevor@nerdmetrics.tech">trevor@nerdmetrics.tech</a> with the step you were on and any error message.</p>
+          <p><a href="#support">Contact Support</a> with the step you were on and any error message.</p>
         </section>
         <section id="faq" aria-labelledby="faq-title">
           <h2 id="faq-title">Frequently asked questions</h2>
@@ -546,8 +553,8 @@ function LightCycleBattleGuide() {
           <p>
             For information about records Nerd Metrics may retain, see the{' '}
             <a href={`${gamePath}privacy/`}>Light Cycle Battle Privacy Policy</a>.
-            To request deletion of information held by Nerd Metrics, email{' '}
-            <a href="mailto:trevor@nerdmetrics.tech">trevor@nerdmetrics.tech</a>.
+            To request deletion of information held by Nerd Metrics, <a href="#support">contact support</a>
+            {' '}and select <strong>Privacy or data request</strong>.
           </p>
           <p>
             <a href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0062865">Zoom’s guide to adding and removing apps</a>
@@ -560,6 +567,11 @@ function LightCycleBattleGuide() {
 
 function Documentation() {
   const drawingGuideSelected = new URLSearchParams(useSearch()).get('game') === 'drawing-telephone';
+
+  useEffect(() => {
+    const sectionId = window.location.hash.slice(1);
+    if (sectionId) document.getElementById(sectionId)?.scrollIntoView();
+  }, []);
 
   return (
     <main id="main-content" className="page-wrap documentation-page">
@@ -601,8 +613,7 @@ function Documentation() {
           </p>
           <h3>Contact Nerd Metrics</h3>
           <p>
-            For questions, feedback, support, or security reports, email{' '}
-            <a href="mailto:trevor@nerdmetrics.tech">trevor@nerdmetrics.tech</a>.
+            <a href="#support">Contact Support</a> with questions, feedback, requests for help, or security reports.
           </p>
           <p>
             If you’re reporting a security issue, include the affected page or game, what happened,
@@ -610,6 +621,7 @@ function Documentation() {
           </p>
         </section>
       </div>
+      <SupportForm />
     </main>
   );
 }
